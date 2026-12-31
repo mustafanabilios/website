@@ -1,6 +1,7 @@
 export type Lang = 'en' | 'ar'
 export type Text = Record<Lang, string>
-export type AppId = 'tanzeel' | 'barq' | 'merula' | 'rafe' | 'babymeter'
+/** The five with a chapter on the home page, then those that only have privacy and support pages. */
+export type AppId = 'tanzeel' | 'barq' | 'merula' | 'rafe' | 'babymeter' | 'justsummarize'
 
 export interface Highlight {
   /** The short line itself. */
@@ -155,4 +156,24 @@ export const APPS: App[] = [
   },
 ]
 
-export const appById = (id: string) => APPS.find((a) => a.id === id)
+/** Apps without a chapter: only their privacy and support pages are here, for App Store Connect and the app itself. */
+export type PaperApp = Pick<App, 'id' | 'store' | 'name' | 'word' | 'essence' | 'accent'>
+
+export const PAPER_APPS: PaperApp[] = [
+  {
+    id: 'justsummarize',
+    store: store('6758664118'),
+    name: { en: 'JustSummarize', ar: 'JustSummarize' },
+    word: { en: 'JustSummarize', ar: 'JustSummarize' },
+    essence: {
+      en: 'Turns articles, videos, documents and any subject into a clear summary.',
+      ar: 'يحوّل المقالات والفيديوهات والمستندات وأي موضوع إلى ملخص واضح.',
+    },
+    accent: '#FFC56B',
+  },
+]
+
+export const ALL_APPS: PaperApp[] = [...APPS, ...PAPER_APPS]
+export const hasChapter = (id: string) => APPS.some((a) => a.id === id)
+export const appById = (id: string): PaperApp | undefined => ALL_APPS.find((a) => a.id === id)
+export const chapterById = (id: string) => APPS.find((a) => a.id === id)

@@ -5,7 +5,7 @@ The studio site for five iOS apps by Mustafa Nabil: Tanzeel, Barq, Merula, Rafe 
 ```
 npm install
 npm run dev      # work on it
-npm run build    # type check, build, write all 37 pages into dist, then audit them
+npm run build    # type check, build, write all 41 pages into dist, then audit them
 ```
 
 ## Put it online
@@ -27,8 +27,9 @@ When `mustafanabil.app` is registered: add it in Cloudflare under the project's 
 | Merula | `/merula` | `/merula/support` | `/merula/privacy` |
 | Rafe | `/rafe` | `/rafe/support` | `/rafe/privacy` |
 | BabyMeter | `/babymeter` | `/babymeter/support` | `/babymeter/privacy` |
+| JustSummarize | none yet | `/justsummarize/support` | `/justsummarize/privacy` |
 
-Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five apps and the site itself.
+Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover every app and the site itself. JustSummarize has no chapter on the home page, only these two pages: it is in `PAPER_APPS` in `src/content/apps.ts`.
 
 ## Where things are
 
@@ -45,7 +46,7 @@ Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five
 ## Rules the build enforces
 
 - The words App Review refused for Tanzeel, in English and Arabic, appear nowhere on the site. Neither does the name of Apple's own transfer feature.
-- Each App Store link is one of the five known IDs, on the right app.
+- Each App Store link is one of the known IDs, on the right app.
 - No dead internal links, and nothing loads from another host.
 
 ## Performance

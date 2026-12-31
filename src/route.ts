@@ -1,4 +1,4 @@
-import { APPS, type AppId, type Lang } from './content/apps'
+import { ALL_APPS, APPS, PAPER_APPS, hasChapter, type AppId, type Lang } from './content/apps'
 
 export type DocKind = 'privacy' | 'support'
 export interface Route {
@@ -10,7 +10,7 @@ export interface Route {
 }
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
-const isApp = (s: string | undefined): s is AppId => APPS.some((a) => a.id === s)
+const isApp = (s: string | undefined): s is AppId => ALL_APPS.some((a) => a.id === s)
 const isDoc = (s: string | undefined): s is DocKind => s === 'privacy' || s === 'support'
 
 /** Site path ("/ar/barq/support") to route. The hosting base is not part of it. */
@@ -22,7 +22,7 @@ export function parse(path: string): Route {
   if (rest.length === 0) {
     if (!a || a === 'index') return { kind: 'home', lang }
     if (isDoc(a) && !b) return { kind: 'doc', lang, doc: a }
-    if (isApp(a) && !b) return { kind: 'home', lang, app: a }
+    if (isApp(a) && !b) return hasChapter(a) ? { kind: 'home', lang, app: a } : { kind: 'doc', lang, app: a, doc: 'support' }
     if (isApp(a) && isDoc(b)) return { kind: 'doc', lang, app: a, doc: b }
   }
   return { kind: 'missing', lang }
@@ -47,6 +47,10 @@ export const ALL_ROUTES: Route[] = (['en', 'ar'] as Lang[]).flatMap((lang) => [
   { kind: 'doc', lang, doc: 'support' } as Route,
   ...APPS.flatMap((a): Route[] => [
     { kind: 'home', lang, app: a.id },
+    { kind: 'doc', lang, app: a.id, doc: 'privacy' },
+    { kind: 'doc', lang, app: a.id, doc: 'support' },
+  ]),
+  ...PAPER_APPS.flatMap((a): Route[] => [
     { kind: 'doc', lang, app: a.id, doc: 'privacy' },
     { kind: 'doc', lang, app: a.id, doc: 'support' },
   ]),

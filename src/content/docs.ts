@@ -150,6 +150,43 @@ export const PRIVACY: Record<AppId | 'site', Record<Lang, Doc>> = {
     },
   },
 
+  justsummarize: {
+    en: {
+      updated: '31 December 2026',
+      intro: 'JustSummarize needs no account and has no ads, no analytics and no tracking. Your library stays on your iPhone, and in your own iCloud Drive if you choose to sign in.',
+      sections: [
+        { h: 'What stays on your device', p: ['Your summaries, source text, questions, flashcards, tags and settings. Deleting an item or the app deletes it.', 'Your credit balance is the exception: it is kept in your iPhone’s Keychain and can remain after you delete the app, so credits you bought aren’t lost. Your device backups may include this data, under your Apple settings.'] },
+        { h: 'Cloud summaries, questions and flashcards', p: ['Only after you allow it, for example for Arabic or on iPhones without Apple Intelligence: the text being processed, its title, the mode and language, a random install ID and your anonymous purchase ID go to our server, which runs an AI model on Cloudflare Workers AI to produce the result.', 'We do not store or log this content. Under Cloudflare’s published terms it is kept only as long as needed to answer, and it is not used to train AI models.'] },
+        { h: 'Briefs', p: ['Only after you allow it, separately: the subject you type, the language, a random install ID and your anonymous purchase ID go to our server. The server finds open sources such as Wikipedia and Europe PMC, and an AI model writes the brief from them.', 'Outside the European Economic Area, the United Kingdom and Switzerland, the subject and those sources are processed by Google Gemini’s free service: Google may use what it receives to improve its products, and people at Google may read it, so don’t type anything personal or confidential. Inside those places, Cloudflare Workers AI is used instead. Your documents, summaries and questions are never sent to Google.', 'A finished brief is kept on the server for up to 30 days, so the next person who asks about the same subject gets it at once. It is not linked to you, and what you typed is not kept. The name of the subject is.'] },
+        { h: 'News bulletins', p: ['Your iPhone asks our server for the day’s bulletin by field, language and, for “My country”, the country you chose with a random install ID. Bulletins are the same for everyone. For three days the server remembers which bulletins were opened or played (field, language and, for “My country”, the country), without who asked, so it can prepare them each morning. The voice is synthetic: a recording made with Google’s AI from the bulletin’s text, or your iPhone’s own voice.'] },
+        { h: 'YouTube and web links', p: ['Your iPhone reads a video’s public captions as text, directly from YouTube. If that fails, and you have allowed cloud processing, the video’s ID goes to our server, which reads the captions instead. The video and its sound are never saved.', 'For a web link, your iPhone loads the page directly, so that website sees an ordinary visit.'] },
+        { h: 'Speech to text', p: ['Recordings are transcribed on the device where possible. For some languages, including Arabic on many devices, Apple’s speech recognition service processes the audio under Apple’s privacy policy. We never receive your audio.'] },
+        { h: 'Sign in with Apple and iCloud (optional)', p: ['Apple tells the app a private user ID and, the first time, your name and email if you share them. They stay on your iPhone. We do not receive them and have no account database.', 'After you sign in, your library can be saved as one file in the app’s iCloud Drive container, in your own iCloud account, so your devices can share it. A profile photo you choose is part of that file. Apple processes it under its privacy policy, and we cannot see or reach it. Credits are not synced.'] },
+        { h: 'Purchases', p: [`Apple processes payment. RevenueCat receives purchase records linked to an anonymous ID, under ${a('https://www.revenuecat.com/privacy', 'its privacy policy')}, so your credits can be added and an earlier subscription recognized.`] },
+        { h: 'Limits and security', p: ['To prevent abuse the server keeps daily request counts against the install ID and a hashed form of your IP address. They expire after 48 hours. Connections use HTTPS. Our hosting provider, Cloudflare, processes requests to deliver the service.'] },
+        { h: 'Your choices', p: ['Turn cloud processing or Briefs off on the You page at any time, or choose “On-device only”. From the same page you can turn sync off, sign out, or use “Delete synced copy”.'] },
+        { h: 'Children', p: ['The app is not directed at children under 13.'] },
+      ],
+    },
+    ar: {
+      updated: '31 ديسمبر 2026',
+      intro: 'لا يحتاج JustSummarize إلى حساب، وليس فيه إعلانات ولا تحليلات ولا تتبّع. مكتبتك تبقى على هاتفك، وفي iCloud Drive الخاص بك إن اخترت تسجيل الدخول.',
+      sections: [
+        { h: 'ما يبقى على جهازك', p: ['ملخصاتك ونصوص المصادر وأسئلتك وبطاقات المراجعة والوسوم والإعدادات. حذف العنصر أو التطبيق يحذفها.', 'ويُستثنى رصيد الكريدت: يُحفظ في سلسلة المفاتيح على هاتفك وقد يبقى بعد حذف التطبيق حتى لا يضيع ما اشتريته. وقد تشمل النسخ الاحتياطية لجهازك هذه البيانات حسب إعدادات Apple لديك.'] },
+        { h: 'التلخيص والأسئلة والبطاقات السحابية', p: ['بعد موافقتك فقط، مثلًا للغة العربية أو للأجهزة التي لا تدعم Apple Intelligence: يُرسل النص المطلوب معالجته وعنوانه والنمط واللغة ومعرّف تثبيت عشوائي ومعرّف مشتريات مجهول إلى خادمنا، الذي يشغّل نموذج ذكاء اصطناعي على Cloudflare Workers AI لإنتاج النتيجة.', 'نحن لا نخزّن هذا المحتوى ولا نسجّله. ووفق شروط Cloudflare المنشورة لا يُحتفظ به إلا بقدر ما يلزم للرد، ولا يُستخدم لتدريب نماذج الذكاء الاصطناعي.'] },
+        { h: 'الموجزات', p: ['بعد موافقة منفصلة منك فقط: يُرسل الموضوع الذي تكتبه واللغة ومعرّف تثبيت عشوائي ومعرّف مشتريات مجهول إلى خادمنا. يبحث الخادم عن مصادر مفتوحة مثل ويكيبيديا وEurope PMC، ثم يكتب نموذج ذكاء اصطناعي الموجز منها.', 'خارج المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، تعالج خدمة Google Gemini المجانية الموضوع وتلك المصادر: وقد تستخدم Google ما يصلها لتحسين منتجاتها وقد يطّلع عليه أشخاص يعملون لديها، فلا تكتب شيئًا شخصيًّا أو سرّيًّا. أما داخل تلك المناطق فتُستخدم Cloudflare Workers AI بدلًا منها. مستنداتك وملخصاتك وأسئلتك لا تُرسل إلى Google أبدًا.', 'يُحفظ الموجز الجاهز على الخادم حتى 30 يومًا ليصل فورًا إلى من يسأل بعدك عن الموضوع نفسه. لا يرتبط بك، ولا يُحفظ ما كتبته، بل يُحفظ اسم الموضوع فقط.'] },
+        { h: 'نشرات الأخبار', p: ['يطلب هاتفك نشرة اليوم من خادمنا حسب المجال واللغة، ولنشرة «بلدي» يُرسل البلد الذي اخترته مع معرّف تثبيت عشوائي. النشرة واحدة للجميع. ويتذكّر الخادم ثلاثة أيام أي النشرات فُتحت أو شُغّلت (المجال واللغة، والبلد لنشرة «بلدي») دون من طلبها، ليجهّزها كل صباح. والصوت اصطناعي: تسجيل يُنتَج بذكاء Google الاصطناعي من نص النشرة، أو صوت هاتفك نفسه.'] },
+        { h: 'يوتيوب وروابط الويب', p: ['يقرأ هاتفك الترجمات العامة للفيديو كنص مباشرة من يوتيوب. وإن تعذّر ذلك وكنت قد وافقت على المعالجة السحابية، يُرسل معرّف الفيديو إلى خادمنا ليقرأ الترجمات بدلًا منه. ولا يُحفظ الفيديو ولا صوته أبدًا.', 'أما رابط الويب فيفتح هاتفك صفحته مباشرة، فيراها الموقع كزيارة عادية.'] },
+        { h: 'تحويل الكلام إلى نص', p: ['يتم على الجهاز متى أمكن. وفي بعض اللغات، ومنها العربية على كثير من الأجهزة، تعالج خدمة Apple للتعرّف على الكلام الصوتَ وفق سياسة خصوصية Apple. نحن لا نستلم صوتك أبدًا.'] },
+        { h: 'تسجيل الدخول بحساب Apple وiCloud (اختياري)', p: ['تعطي Apple التطبيق معرّف مستخدم خاصًّا، وفي أول مرة اسمك وبريدك إن شاركتهما. تبقى على هاتفك ولا نستلمها، وليس لدينا قاعدة بيانات حسابات.', 'وبعد تسجيل الدخول يمكن حفظ مكتبتك كملف واحد في حاوية iCloud Drive الخاصة بالتطبيق داخل حسابك لتتشاركها أجهزتك. وصورة الملف الشخصي التي تختارها جزء من هذا الملف. تعالجه Apple وفق سياسة خصوصيتها، ولا نستطيع رؤيته أو الوصول إليه. ولا يُزامَن الرصيد.'] },
+        { h: 'المشتريات', p: [`تعالج Apple الدفع، وتستلم RevenueCat سجلات الشراء مرتبطة بمعرّف مجهول، وفق ${a('https://www.revenuecat.com/privacy', 'سياسة الخصوصية لديها')}، لإضافة رصيدك والتعرّف على أي اشتراك سابق.`] },
+        { h: 'الحدود والأمان', p: ['لمنع إساءة الاستخدام يحتفظ الخادم بعدّاد يومي للطلبات مرتبط بمعرّف التثبيت وبصيغة مشفّرة من عنوان IP، ويُحذف بعد 48 ساعة. الاتصال عبر HTTPS، ويعالج مزوّد الاستضافة Cloudflare الطلبات لتقديم الخدمة.'] },
+        { h: 'خياراتك', p: ['يمكنك إيقاف المعالجة السحابية أو الموجزات من صفحة «أنت» في أي وقت، أو اختيار «على الجهاز فقط». ومن الصفحة نفسها يمكنك إيقاف المزامنة أو تسجيل الخروج أو استخدام «حذف النسخة المتزامنة».'] },
+        { h: 'الأطفال', p: ['التطبيق غير موجّه لمن هم دون 13 عامًا.'] },
+      ],
+    },
+  },
+
   site: {
     en: {
       intro: 'This website sets no cookies, runs no analytics and loads nothing from anyone else: the fonts, the pictures and the 3D all come from this same address.',
@@ -288,6 +325,39 @@ export const SUPPORT: Record<AppId, Record<Lang, Doc>> = {
         { h: 'هل يمكنني متابعة أكثر من طفل؟', p: ['نعم. أضف طفلًا آخر من الإعدادات مع BabyMeter Plus.'] },
         { h: 'ما هو BabyMeter Plus وكيف ألغيه؟', p: ['يفتح Plus الدليل كاملًا، ومراحل النمو لكل الأعمار، ومئينات النمو، والمشاركة العائلية، وذكريات مصوّرة بلا حد، وأداة الصور، وكل أشكال الملصقات. يتوفر سنويًا أو شهريًا أو بشراء واحد مدى الحياة. لإلغاء الاشتراك افتح إعدادات الآيفون، ثم اسمك، ثم الاشتراكات.'] },
         { h: 'هل هذه نصيحة طبية؟', p: ['لا. صنع BabyMeter طبيب أطفال، وهو مبني على إرشادات CDC وAAP ومنظمة الصحة العالمية، لكنه يقدّم معلومات عامة ولا يشخّص. إن كنت قلقًا على طفلك فاتصل بطبيبك. وفي الطوارئ اتصل برقم الطوارئ في بلدك.'] },
+      ],
+    },
+  },
+
+  justsummarize: {
+    en: {
+      intro: 'Summaries, briefs, the daily news and your credits.',
+      sections: [
+        { h: 'Do I need an account?', p: ['No. Sign in with Apple is optional; it only keeps your library in sync through your own iCloud.'] },
+        { h: 'Why does it ask about cloud processing?', p: ['Your iPhone may not support Apple Intelligence, or the language (such as Arabic) is not supported on the device. Nothing is sent until you allow it.'] },
+        { h: 'What is a brief?', p: ['Open Briefs and type any subject. Quick gives you the idea, Exam covers every side of it. If the subject is in the news you get its story from the beginning to its latest events. The small number on each line opens the source it came from.'] },
+        { h: 'How do I hear the news?', p: ['Open Briefs, pick a field or your country and press play. It goes on with the screen locked. Where a recording isn’t available, your iPhone’s own voice reads it.'] },
+        { h: 'A YouTube video or web page can’t be summarized', p: ['The video has no captions, or YouTube summaries are temporarily unavailable. Some websites require sign-in or build the page with scripts: copy the article’s text and paste it.'] },
+        { h: 'What is free, and what uses a credit?', p: ['You start with 10 credits, a gift that opens the whole app. One saved summary or brief uses one credit, and one that fails costs nothing. Questions (20 per summary, then 1 credit for 20 more), flashcards and exports are included, and you can change a summary’s style or length 3 times for free. News bulletins are free.'] },
+        { h: 'How do I get more credits?', p: ['Tap the credit counter on Home, or “Add credits” on the You page. Packs are one-time purchases of 50, 100 or 200 credits, and they never expire. Credits stay on the iPhone where you bought them, even if you delete the app and install it again.'] },
+        { h: 'I paid and the credits didn’t appear', p: ['If the purchase needs approval (Ask to Buy), the credits arrive once it is approved. Otherwise close and reopen the app while online, and write to us if they are still missing.'] },
+        { h: 'I subscribed to an earlier version', p: ['Your summaries stay unlimited while the subscription is active. If the app doesn’t show it, open You and choose “Restore an earlier subscription” with the same Apple Account. To cancel, open your iPhone’s Settings, tap your name, then Subscriptions.'] },
+        { h: 'Are summaries always right?', p: ['No. Check important facts, especially medical ones, against the source.'] },
+      ],
+    },
+    ar: {
+      intro: 'الملخصات والموجزات وأخبار اليوم ورصيدك.',
+      sections: [
+        { h: 'هل أحتاج إلى حساب؟', p: ['لا. تسجيل الدخول بحساب Apple اختياري، ويفيد فقط في مزامنة مكتبتك عبر iCloud الخاص بك.'] },
+        { h: 'لماذا يسألني عن المعالجة السحابية؟', p: ['قد لا يدعم هاتفك Apple Intelligence، أو لا تكون اللغة (مثل العربية) مدعومة على الجهاز. لا يُرسل شيء قبل موافقتك.'] },
+        { h: 'ما هو الموجز؟', p: ['افتح «الموجزات» واكتب أي موضوع. «سريع» يعطيك الفكرة، و«امتحان» يغطي كل جوانبها. وإن كان الموضوع في الأخبار تصلك قصته من بدايتها إلى آخر أحداثها. والرقم الصغير عند كل سطر يفتح المصدر الذي جاء منه.'] },
+        { h: 'كيف أستمع إلى الأخبار؟', p: ['افتح «الموجزات» واختر مجالًا أو بلدك واضغط تشغيل. تستمر النشرة والشاشة مقفلة. وحيث لا يتوفر تسجيل، يقرؤها صوت هاتفك نفسه.'] },
+        { h: 'تعذّر تلخيص فيديو يوتيوب أو صفحة ويب', p: ['قد لا يحتوي الفيديو على ترجمات، أو يكون تلخيص يوتيوب غير متاح مؤقتًا. وبعض المواقع تتطلب تسجيل الدخول: انسخ نص المقال والصقه.'] },
+        { h: 'ما المجاني، وما الذي يستهلك الكريدت؟', p: ['تبدأ بـ 10 كريدت هديةً، والتطبيق مفتوح لك كاملًا. كل ملخص أو موجز يُحفظ يستهلك كريدت واحدًا، والفاشل لا يكلّف شيئًا. الأسئلة (20 لكل ملخص، ثم كريدت واحد لكل 20 إضافية) وبطاقات المراجعة والتصدير مشمولة، ويمكنك تغيير نمط الملخص أو طوله 3 مرات مجانًا. ونشرات الأخبار مجانية.'] },
+        { h: 'كيف أحصل على كريدت إضافي؟', p: ['اضغط عدّاد الرصيد في الصفحة الرئيسية، أو «أضف كريدت» من صفحة «أنت». الباقات شراء لمرة واحدة: 50 أو 100 أو 200، ولا تنتهي صلاحيتها. ويبقى الرصيد على الهاتف الذي اشتريت منه، حتى لو حذفت التطبيق وأعدت تثبيته.'] },
+        { h: 'دفعت ولم يظهر الرصيد', p: ['إذا احتاج الشراء إلى موافقة (Ask to Buy) يصل الرصيد بعد الموافقة. وإلا فأغلق التطبيق وافتحه وأنت متصل بالإنترنت، وراسلنا إن لم يظهر.'] },
+        { h: 'اشتركت في إصدار سابق', p: ['تبقى ملخصاتك غير محدودة ما دام الاشتراك فعّالًا. إن لم يظهر، استخدم «استعادة اشتراك سابق» من صفحة «أنت» بنفس حساب Apple. وللإلغاء افتح إعدادات الآيفون واضغط اسمك ثم الاشتراكات.'] },
+        { h: 'هل الملخصات صحيحة دائمًا؟', p: ['لا. تحقّق من المعلومات المهمة، خاصة الطبية، من المصدر.'] },
       ],
     },
   },

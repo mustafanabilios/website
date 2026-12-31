@@ -5,3 +5,5 @@
 /en/*          /:splat      301
 /baby-meter    /babymeter   301
 /ar/baby-meter /ar/babymeter 301
+/justsummarize    /justsummarize/support    302
+/ar/justsummarize /ar/justsummarize/support 302
