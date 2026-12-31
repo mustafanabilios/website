@@ -9,6 +9,9 @@ export const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
 /** A phone taking something in: the Android build. */
 export const phone = '<svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v7.4M8.9 11.5l3.1 3.1 3.1-3.1M10.4 18.4h3.2"/></svg>'
 
+/** A laptop: the page for computers. */
+export const laptop = '<svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.8"/><path d="M2 18.8h20"/></svg>'
+
 /** The other language's version of the same place. */
 export const other = (r: Route): Route => ({ ...r, lang: r.lang === 'en' ? 'ar' : 'en' })
 

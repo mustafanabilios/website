@@ -1,16 +1,19 @@
 import { APPS, appById } from '../content/apps'
 import { META, SITE, UI } from '../content/site'
 import { pathOf, type Route } from '../route'
+import { COMPUTER } from '../content/computer'
+import { computer } from './computer'
 import { doc } from './doc'
 import { home } from './home'
 import { esc, other } from './parts'
 
-export const render = (r: Route) => (r.kind === 'home' ? home(r) : doc(r))
+export const render = (r: Route) => (r.kind === 'home' ? home(r) : r.kind === 'computer' ? computer(r) : doc(r))
 
 export function meta(r: Route): { title: string; description: string } {
   const l = r.lang
   const app = r.app ? appById(r.app) : undefined
   if (r.kind === 'missing') return { title: l === 'ar' ? 'صفحة غير موجودة | مصطفى نبيل' : 'Page not found | Mustafa Nabil', description: META.home.description[l] }
+  if (r.kind === 'computer') return { title: COMPUTER.ui.title[l], description: COMPUTER.ui.description[l] }
   if (r.kind === 'doc' && !app) return { title: META[r.doc!].title[l], description: META[r.doc!].description[l] }
   if (r.kind === 'doc' && app) return { title: `${app.word[l]}: ${UI[r.doc!][l]} | ${UI.mark[l]}`, description: `${app.name[l]}. ${UI[r.doc!][l]}. ${app.essence[l]}` }
   if (app) return { title: `${app.name[l]} | ${UI.mark[l]}`, description: `${app.subtitle[l]}. ${app.body[l]}` }

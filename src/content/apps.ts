@@ -25,6 +25,8 @@ export interface App {
   devices: Text
   /** Site path of the Android build, if there is one. public/_redirects sends it to the newest release on GitHub. */
   android?: string
+  /** It has a page for computers, /barq/computer. */
+  computer?: boolean
   /** One line for the studio index. */
   essence: Text
   accent: string
@@ -66,20 +68,21 @@ export const APPS: App[] = [
     word: { en: 'Barq', ar: 'برق' },
     stretch: 'بـــرق',
     body: {
-      en: 'Two phones, side by side, talking directly over local Wi-Fi. Photos, videos and whole libraries cross in full original quality, with no cloud and no internet in between.',
-      ar: 'هاتفان متجاوران يتصلان مباشرة عبر الواي فاي المحلي. تنتقل الصور والفيديو والمكتبات الكاملة بجودتها الأصلية، بلا سحابة وبلا إنترنت بينهما.',
+      en: 'Two phones, or a phone and a computer, talking directly over local Wi-Fi. Photos, videos and whole libraries in full original quality, with no cloud, no internet and no account.',
+      ar: 'هاتفان، أو هاتف وكمبيوتر، يتصلان مباشرة عبر الواي فاي المحلي. صور وفيديو ومكتبات كاملة بجودتها الأصلية، بلا سحابة ولا إنترنت ولا حساب.',
     },
     highlights: [
       { figure: '70–80 MB/s', text: { en: 'at best, iPhone to iPhone', ar: 'في أفضل الأحوال بين آيفون وآيفون' } },
       { figure: '35–45 MB/s', text: { en: 'at best, iPhone to Android', ar: 'في أفضل الأحوال بين آيفون وأندرويد' } },
-      { text: { en: 'Original quality, zero compression', ar: 'الجودة الأصلية بلا أي ضغط' } },
-      { text: { en: 'No cloud, no internet, no account', ar: 'بلا سحابة ولا إنترنت ولا حساب' } },
+      { text: { en: 'Any computer too, nothing to install', ar: 'وأي كمبيوتر أيضًا، بلا تثبيت' } },
+      { text: { en: 'Goes on after you leave the app', ar: 'يكمل النقل بعد خروجك من التطبيق' } },
     ],
-    devices: { en: 'iPhone, and Android 10 or later', ar: 'آيفون، وأندرويد 10 أو أحدث' },
+    devices: { en: 'iPhone, Android 10 or later, any computer', ar: 'آيفون، وأندرويد 10 أو أحدث، وأي كمبيوتر' },
     android: 'barq/android',
+    computer: true,
     essence: {
-      en: 'Sends photos and videos straight to the phone beside you.',
-      ar: 'يرسل الصور والفيديو مباشرة إلى الهاتف الذي بجانبك.',
+      en: 'Sends photos and videos straight to the phone or computer beside you.',
+      ar: 'يرسل الصور والفيديو مباشرة إلى الهاتف أو الكمبيوتر الذي بجانبك.',
     },
     accent: '#FDE047',
   },

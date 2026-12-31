@@ -15,7 +15,7 @@ const COPY = {
   other: { en: 'Also for', ar: 'وأيضًا' },
 } satisfies Record<string, Record<Lang, string>>
 
-const sections = (d: Doc) =>
+export const sections = (d: Doc) =>
   d.sections
     .map((s) => `<section><h2>${s.h}</h2>${(s.p ?? []).map((p) => `<p>${p}</p>`).join('')}${s.li ? `<ul>${s.li.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}</section>`)
     .join('')
@@ -28,7 +28,7 @@ function picker(l: Lang, doc: DocKind, current?: string): string {
   ).join('')}</nav>`
 }
 
-const foot = (l: Lang) => `<footer class="foot"><span dir="ltr">${COPYRIGHT}</span><nav aria-label="${UI.privacy[l]}, ${UI.support[l]}"><a href="${href({ kind: 'doc', lang: l, doc: 'privacy' })}" data-nav>${UI.privacy[l]}</a><a href="${href({ kind: 'doc', lang: l, doc: 'support' })}" data-nav>${UI.support[l]}</a></nav></footer>`
+export const foot = (l: Lang) => `<footer class="foot"><span dir="ltr">${COPYRIGHT}</span><nav aria-label="${UI.privacy[l]}, ${UI.support[l]}"><a href="${href({ kind: 'doc', lang: l, doc: 'privacy' })}" data-nav>${UI.privacy[l]}</a><a href="${href({ kind: 'doc', lang: l, doc: 'support' })}" data-nav>${UI.support[l]}</a></nav></footer>`
 
 export function doc(r: Route): string {
   const l = r.lang
@@ -61,7 +61,8 @@ export function doc(r: Route): string {
     <section class="ask"><h2>${COPY[kind === 'privacy' ? 'question' : 'stuck'][l]}</h2><p>${mail()}</p>${kind === 'support' ? `<p>${COPY.helpful[l]}</p>` : ''}</section>
   </article>
   <p class="links"><a class="back" href="${app.store}" rel="noopener">${esc(app.name[l])}${arrow}</a>${app.android ? `
-  <a class="back" href="${asset(app.android)}">${UI.getAndroid[l]}${arrow}</a>` : ''}
+  <a class="back" href="${asset(app.android)}">${UI.getAndroid[l]}${arrow}</a>` : ''}${app.computer ? `
+  <a class="back" href="${href({ kind: 'computer', lang: l, app: app.id })}" data-nav>${UI.onComputer[l]}${arrow}</a>` : ''}
   <a class="back" href="${href({ kind: 'doc', lang: l, app: app.id, doc: alt })}" data-nav>${UI[alt][l]}${arrow}</a>
   <a class="back" href="${href({ kind: 'home', lang: l, app: app.id })}" data-nav>${UI.backTo[l]}${arrow}</a></p>
   ${picker(l, kind, app.id)}

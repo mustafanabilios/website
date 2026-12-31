@@ -1,7 +1,7 @@
 import { APPS, type App, type Lang } from '../content/apps'
 import { COPYRIGHT, EMAIL, FINALE, HERO, SOCIAL, UI } from '../content/site'
 import { asset, href, type Route } from '../route'
-import { arrow, esc, header, phone } from './parts'
+import { arrow, esc, header, laptop, phone } from './parts'
 
 /** A word set across the full measure. `data-fit` lines get their size from story.ts. */
 const word = (a: App, l: Lang) => {
@@ -22,8 +22,8 @@ function chapter(a: App, l: Lang): string {
     <ul class="points" data-in>${a.highlights
       .map((h) => `<li>${h.figure ? `<strong dir="ltr">${h.figure}</strong> ` : ''}<span>${h.text[l]}</span></li>`)
       .join('')}</ul>
-    <div class="act${a.android ? ' two' : ''}" data-in>
-      ${orb(a.store, UI.appStore[l], `${a.name[l]}, ${UI.openStore[l]}`, 'rel="noopener"')}${a.android ? `<a class="orb" href="${asset(a.android)}" data-magnetic aria-label="${UI.getAndroid[l]}"><span class="orb-in"><b>${UI.android[l]}</b>${phone}</span></a>` : ''}
+    <div class="act${a.computer ? ' three' : a.android ? ' two' : ''}" data-in>
+      ${orb(a.store, UI.appStore[l], `${a.name[l]}, ${UI.openStore[l]}`, 'rel="noopener"')}${a.android ? `<a class="orb" href="${asset(a.android)}" data-magnetic aria-label="${UI.getAndroid[l]}"><span class="orb-in"><b>${UI.android[l]}</b>${phone}</span></a>` : ''}${a.computer ? `<a class="orb" href="${href({ kind: 'computer', lang: l, app: a.id })}" data-nav data-magnetic aria-label="${UI.onComputer[l]}"><span class="orb-in"><b>${UI.computer[l]}</b>${laptop}</span></a>` : ''}
       <p class="official"><b>${esc(a.name[l])}</b><span>${esc(a.subtitle[l])}</span><small>${a.devices[l]}</small></p>
     </div>
   </div></div>

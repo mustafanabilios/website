@@ -22,6 +22,8 @@ export const UI = {
   appStore: { en: 'App Store', ar: 'App Store' },
   android: { en: 'Android', ar: 'أندرويد' },
   getAndroid: { en: 'Get the newest Barq for Android', ar: 'احصل على أحدث نسخة من برق للأندرويد' },
+  computer: { en: 'Computer', ar: 'كمبيوتر' },
+  onComputer: { en: 'Barq on your computer', ar: 'برق على الكمبيوتر' },
   openStore: { en: 'on the App Store', ar: 'على App Store' },
   privacy: { en: 'Privacy', ar: 'الخصوصية' },
   support: { en: 'Support', ar: 'الدعم' },

@@ -2,7 +2,7 @@ import { APPS, type AppId, type Lang } from './content/apps'
 
 export type DocKind = 'privacy' | 'support'
 export interface Route {
-  kind: 'home' | 'doc' | 'missing'
+  kind: 'home' | 'doc' | 'computer' | 'missing'
   lang: Lang
   /** On the home page: the chapter to open at. On a doc: the app it is about. */
   app?: AppId
@@ -24,6 +24,7 @@ export function parse(path: string): Route {
     if (isDoc(a) && !b) return { kind: 'doc', lang, doc: a }
     if (isApp(a) && !b) return { kind: 'home', lang, app: a }
     if (isApp(a) && isDoc(b)) return { kind: 'doc', lang, app: a, doc: b }
+    if (a === 'barq' && b === 'computer') return { kind: 'computer', lang, app: a }
   }
   return { kind: 'missing', lang }
 }
@@ -34,6 +35,7 @@ export function pathOf(r: Route): string {
   if (r.lang === 'ar') parts.push('ar')
   if (r.app) parts.push(r.app)
   if (r.doc) parts.push(r.doc)
+  if (r.kind === 'computer') parts.push('computer')
   return '/' + parts.join('/')
 }
 
@@ -45,6 +47,7 @@ export const ALL_ROUTES: Route[] = (['en', 'ar'] as Lang[]).flatMap((lang) => [
   { kind: 'home', lang } as Route,
   { kind: 'doc', lang, doc: 'privacy' } as Route,
   { kind: 'doc', lang, doc: 'support' } as Route,
+  { kind: 'computer', lang, app: 'barq' } as Route,
   ...APPS.flatMap((a): Route[] => [
     { kind: 'home', lang, app: a.id },
     { kind: 'doc', lang, app: a.id, doc: 'privacy' },

@@ -41,23 +41,23 @@ export const PRIVACY: Record<AppId | 'site', Record<Lang, Doc>> = {
 
   barq: {
     en: {
-      updated: '25 December 2026',
+      updated: '31 December 2026',
       intro: 'Barq collects no data about you. It has no accounts, no ads, no analytics and no tracking, and we run no server that your files could reach.',
       sections: [
-        { h: 'Your files', p: ['Files go directly from one device to the other. We never receive, see or store them. Received files stay on your device until you delete them.', 'Barq does not add its own encryption to a transfer. When you use the browser option, files cross the Wi-Fi network you are on, so use a network you trust.'] },
+        { h: 'Your files', p: ['Files go directly from one device to the other. We never receive, see or store them. Received files stay on your device until you delete them.', 'Barq does not add its own encryption to a transfer. When you send to a computer or use the browser option, files cross the Wi-Fi network you are on, so use a network you trust. The computer page on this website only opens the way to your iPhone: your files never reach the website.'] },
         { h: 'Your name and history', p: ['The name you type in Barq is stored on your phone and shown to the devices you connect to. Your list of past transfers is stored only on your phone, and you can clear it in History. When you use All my photos, Barq also notes on your phone which photos have already gone to which phone, so that nothing goes twice. Deleting Barq deletes all of it.'] },
-        { h: 'Permissions', li: ['Local network, to find nearby phones and send files to them.', 'Camera, to read the code on the Android’s screen. No picture is taken or kept.', 'Photos: Barq only adds what you receive. It reads your whole library only if you tap All my photos and allow it. Then your photos, with their dates and the places stored in them, go straight to the phone you chose and nowhere else.', 'Location, on some Android versions only: Android asks for it before an app may create a direct Wi-Fi connection. Barq never reads your location.'] },
+        { h: 'Permissions', li: ['Local network, to find nearby phones and computers and send files to them.', 'Camera, to read the code on the Android’s screen. No picture is taken or kept.', 'Photos: Barq only adds what you receive. It reads your whole library only if you tap All my photos and allow it. Then your photos, with their dates and the places stored in them, go straight to the phone you chose and nowhere else.', 'Bluetooth, on Android only, from version 1.4: so that two Android phones find each other. It only carries the names of the two phones and an encrypted way into their direct connection. Files never go over it.', 'Location, on some Android versions only: Android asks for it before an app may create a direct Wi-Fi connection. Barq never reads your location.'] },
         { h: 'Others', p: ['We share nothing with third parties, because we have nothing to share. Barq is suitable for all ages and collects nothing from children.'] },
         { h: 'Consent and deletion', p: ['You can withdraw any permission in your phone’s settings at any time. We hold no data about you, so there is nothing for us to delete.'] },
       ],
     },
     ar: {
-      updated: '25 ديسمبر 2026',
+      updated: '31 ديسمبر 2026',
       intro: 'لا يجمع برق أي بيانات عنك. ليس فيه حسابات ولا إعلانات ولا تحليلات ولا تتبّع، ولا نشغّل أي خادم يمكن أن تصل إليه ملفاتك.',
       sections: [
-        { h: 'ملفاتك', p: ['تنتقل الملفات مباشرة من جهاز إلى آخر. لا نستلمها ولا نراها ولا نخزّنها. وتبقى الملفات المستلمة على جهازك حتى تحذفها.', 'لا يضيف برق تشفيرًا خاصًا به إلى النقل. وعند استخدام المتصفح تمرّ الملفات عبر شبكة الواي فاي التي أنت عليها، فاستخدم شبكة تثق بها.'] },
+        { h: 'ملفاتك', p: ['تنتقل الملفات مباشرة من جهاز إلى آخر. لا نستلمها ولا نراها ولا نخزّنها. وتبقى الملفات المستلمة على جهازك حتى تحذفها.', 'لا يضيف برق تشفيرًا خاصًا به إلى النقل. وعند الإرسال إلى كمبيوتر أو استخدام المتصفح تمرّ الملفات عبر شبكة الواي فاي التي أنت عليها، فاستخدم شبكة تثق بها. وصفحة الكمبيوتر في هذا الموقع تفتح لك الطريق إلى الآيفون فقط: لا تصل ملفاتك إلى الموقع أبدًا.'] },
         { h: 'اسمك وسجلّك', p: ['الاسم الذي تكتبه في برق محفوظ على هاتفك ويظهر للأجهزة التي تتصل بها. وسجل عمليات النقل محفوظ على هاتفك فقط، ويمكنك مسحه من «السجل». وعند استخدام «كل صوري» يسجّل برق على هاتفك أيضًا أي الصور وصلت إلى أي هاتف، حتى لا ينتقل شيء مرتين. وحذف برق يحذف كل ذلك.'] },
-        { h: 'الأذونات', li: ['الشبكة المحلية، للعثور على الهواتف القريبة وإرسال الملفات إليها.', 'الكاميرا، لقراءة الرمز الظاهر على شاشة الأندرويد. لا تُلتقط أي صورة ولا تُحفظ.', 'الصور: يضيف برق ما تستلمه فقط. ولا يقرأ مكتبتك كاملة إلا إذا ضغطت «كل صوري» وسمحت بذلك. عندها تنتقل صورك، بتواريخها والأماكن المحفوظة فيها، مباشرة إلى الهاتف الذي اخترته ولا تذهب إلى أي مكان آخر.', 'الموقع، في بعض إصدارات أندرويد فقط: يطلبه أندرويد قبل السماح لأي تطبيق بإنشاء اتصال واي فاي مباشر. لا يقرأ برق موقعك أبدًا.'] },
+        { h: 'الأذونات', li: ['الشبكة المحلية، للعثور على الهواتف والكمبيوترات القريبة وإرسال الملفات إليها.', 'الكاميرا، لقراءة الرمز الظاهر على شاشة الأندرويد. لا تُلتقط أي صورة ولا تُحفظ.', 'الصور: يضيف برق ما تستلمه فقط. ولا يقرأ مكتبتك كاملة إلا إذا ضغطت «كل صوري» وسمحت بذلك. عندها تنتقل صورك، بتواريخها والأماكن المحفوظة فيها، مباشرة إلى الهاتف الذي اخترته ولا تذهب إلى أي مكان آخر.', 'البلوتوث، على الأندرويد فقط ومن الإصدار 1.4: ليجد هاتفا أندرويد بعضهما. لا يحمل إلا اسمي الهاتفين وطريقًا مشفّرًا إلى اتصالهما المباشر. ولا تمر الملفات عبره أبدًا.', 'الموقع، في بعض إصدارات أندرويد فقط: يطلبه أندرويد قبل السماح لأي تطبيق بإنشاء اتصال واي فاي مباشر. لا يقرأ برق موقعك أبدًا.'] },
         { h: 'أطراف أخرى', p: ['لا نشارك شيئًا مع أي طرف، لأنه ليس لدينا ما نشاركه. برق مناسب لكل الأعمار ولا يجمع شيئًا من الأطفال.'] },
         { h: 'الموافقة والحذف', p: ['يمكنك سحب أي إذن من إعدادات هاتفك في أي وقت. ولا نحتفظ بأي بيانات عنك، فلا يوجد لدينا ما نحذفه.'] },
       ],
@@ -197,23 +197,27 @@ export const SUPPORT: Record<AppId, Record<Lang, Doc>> = {
 
   barq: {
     en: {
-      intro: 'Connecting two phones, and keeping the transfer fast.',
+      intro: 'Connecting two phones or a computer, and keeping the transfer fast.',
       sections: [
         { h: 'The phones don’t find each other', li: ['Keep them close, with Wi-Fi turned on. You don’t need to join a network.', 'On the other iPhone, open Barq and tap Receive.', 'On both iPhones, open Settings, then Barq, and turn on Local Network.'] },
         { h: 'The transfer is slow', li: ['Between two iPhones: swipe down from the top corner and tap the blue Wi-Fi button. The iPhone leaves the network, but Wi-Fi stays on.', 'With an Android: disconnect the Android from its Wi-Fi network and leave Wi-Fi on.'] },
+        { h: 'Sending to a computer', p: [`Put the iPhone and the computer on the same Wi-Fi. In Barq, tap Send, choose your files, then tap Computer. Type the address you see into the computer’s browser, or into ${a('/barq/computer', 'Barq on your computer')}, and tap Yes on the iPhone. It needs Barq 1.4 or later.`] },
+        { h: 'Can I leave Barq while it is sending?', li: ['Yes, with Barq 1.4 on iOS 26 or later. Files go on, and the iPhone shows how far they are in the Dynamic Island and on the Lock Screen. Pressing Stop there pauses them.', 'On an older iOS, keep Barq open until it is done.', 'Don’t swipe Barq away in the app switcher. That ends it.', 'If it stops anyway, open Barq again. It goes on where it stopped. If the computer’s browser says that it failed, press Resume there.'] },
         { h: 'Moving all your photos to a new phone', li: ['From an iPhone: tap Send, then All my photos, and choose the other phone. From an Android: connect it to the iPhone first, then tap All my photos.', 'Barq must be version 1.3 or later on both phones.', 'Allow Barq to see all photos, plug in both phones and keep Barq open. If it stops, start again: only what is missing goes.', 'Photos that are only in iCloud stay behind the first time. Barq tells you how many, and can fetch them if you ask. Hidden photos are not moved.'] },
         { h: 'Where are my files?', p: ['Photos and videos go to your Photos app. Everything else is in the Files app, in the Barq folder.'] },
-        { h: 'The Android doesn’t have Barq', p: [`${a('/barq/android', 'Get the newest Barq for Android')} on that phone, open barq.apk and tap Install. If Android asks, allow your browser to install apps. It needs Android 10 or later.`, 'Or go without it: put both phones on the same Wi-Fi, tap the Android button in Barq, then Use the browser.'] },
+        { h: 'The Android doesn’t have Barq', p: [`${a('/barq/android', 'Get the newest Barq for Android')} on that phone, open barq.apk and tap Install. If Android asks, allow your browser to install apps. It needs Android 10 or later.`, 'From another Android with Barq 1.4 or later: tap Give Barq there and scan the two codes with the other phone’s camera. That works without internet.', 'Or go without it: put both phones on the same Wi-Fi, tap the Android button in Barq, then Use the browser.'] },
       ],
     },
     ar: {
-      intro: 'وصل الهاتفين، والحفاظ على سرعة النقل.',
+      intro: 'وصل هاتفين أو كمبيوتر، والحفاظ على سرعة النقل.',
       sections: [
         { h: 'الهاتفان لا يجدان بعضهما', li: ['قرّبهما وأبقِ الواي فاي مفعّلًا. لا حاجة للاتصال بأي شبكة.', 'في الآيفون الآخر، افتح برق واضغط «استقبال».', 'في كل آيفون، افتح الإعدادات ثم برق، وفعّل «الشبكة المحلية».'] },
         { h: 'النقل بطيء', li: ['بين جهازي آيفون: اسحب من زاوية الشاشة العلوية إلى الأسفل واضغط زر الواي فاي الأزرق. يخرج الآيفون من الشبكة ويبقى الواي فاي مفعّلًا.', 'مع أندرويد: اقطع اتصال الأندرويد بشبكة الواي فاي، وأبقِ الواي فاي نفسه مفعّلًا.'] },
+        { h: 'الإرسال إلى كمبيوتر', p: [`ضع الآيفون والكمبيوتر على شبكة الواي فاي نفسها. في برق اضغط «إرسال»، واختر ملفاتك، ثم «كمبيوتر». اكتب العنوان الذي يظهر لك في متصفح الكمبيوتر، أو في صفحة ${a('/ar/barq/computer', 'برق على الكمبيوتر')}، ثم اضغط «نعم» على الآيفون. يحتاج إلى برق 1.4 أو أحدث.`] },
+        { h: 'هل يمكنني الخروج من برق أثناء النقل؟', li: ['نعم، مع برق 1.4 على iOS 26 أو أحدث. يستمر النقل، ويُظهر لك الآيفون أين وصل في الجزيرة التفاعلية وعلى شاشة القفل. وزر الإيقاف هناك يوقفه مؤقتًا.', 'على إصدار iOS أقدم أبقِ برق مفتوحًا حتى ينتهي.', 'لا تسحب برق إلى الأعلى من قائمة التطبيقات المفتوحة، فذلك ينهيه.', 'إذا توقف رغم ذلك فافتح برق من جديد، وسيكمل من حيث توقف. وإذا قال متصفح الكمبيوتر إنه فشل فاضغط «استئناف» هناك.'] },
         { h: 'نقل كل صورك إلى هاتف جديد', li: ['من الآيفون: اضغط «إرسال» ثم «كل صوري» واختر الهاتف الآخر. ومن الأندرويد: اربطه بالآيفون أولًا ثم اضغط «كل صوري».', 'يجب أن يكون برق بالإصدار 1.3 أو أحدث على الهاتفين.', 'اسمح لبرق برؤية كل الصور، وضع الهاتفين على الشاحن وأبقِ برق مفتوحًا. وإن توقف فابدأ من جديد: ينتقل الناقص فقط.', 'الصور الموجودة في iCloud فقط تبقى في المرة الأولى. يخبرك برق بعددها ويحضرها إن طلبت. ولا تنتقل الصور المخفية.'] },
         { h: 'أين ملفاتي؟', p: ['الصور والفيديو في تطبيق الصور. وباقي الملفات في تطبيق «الملفات» داخل مجلد برق.'] },
-        { h: 'الأندرويد ليس عليه برق', p: [`${a('/barq/android', 'احصل على أحدث نسخة من برق للأندرويد')} على ذلك الهاتف، ثم افتح barq.apk واضغط «تثبيت». وإن سألك أندرويد، فاسمح للمتصفح بتثبيت التطبيقات. يحتاج إلى أندرويد 10 أو أحدث.`, 'أو من دون تثبيت: ضع الهاتفين على شبكة الواي فاي نفسها، واضغط زر الأندرويد في برق، ثم «استخدم المتصفح».'] },
+        { h: 'الأندرويد ليس عليه برق', p: [`${a('/barq/android', 'احصل على أحدث نسخة من برق للأندرويد')} على ذلك الهاتف، ثم افتح barq.apk واضغط «تثبيت». وإن سألك أندرويد، فاسمح للمتصفح بتثبيت التطبيقات. يحتاج إلى أندرويد 10 أو أحدث.`, 'من أندرويد آخر عليه برق 1.4 أو أحدث: اضغط فيه «أهدِ برق» وامسح الرمزين بكاميرا الهاتف الآخر. يعمل ذلك بلا إنترنت.', 'أو من دون تثبيت: ضع الهاتفين على شبكة الواي فاي نفسها، واضغط زر الأندرويد في برق، ثم «استخدم المتصفح».'] },
       ],
     },
   },

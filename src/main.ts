@@ -4,6 +4,7 @@ import type { Stage } from './gl/stage'
 import { fromLocation, href, pathOf, type Route } from './route'
 import { Story } from './story'
 import { openIndex, pointer } from './ui'
+import { connect } from './views/computer'
 import { meta, render } from './views/page'
 import { other } from './views/parts'
 
@@ -133,6 +134,11 @@ document.addEventListener('click', (e) => {
     if (to.kind === 'home' && !to.app && story) story.go(0)
     else void navigate(to)
   }
+})
+
+document.addEventListener('submit', (e) => {
+  const form = (e.target as Element).closest<HTMLFormElement>('form[data-connect]')
+  if (form) { e.preventDefault(); connect(form) }
 })
 
 // a keyboard that reaches a link in another chapter brings that chapter with it

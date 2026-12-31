@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const dist = 'dist'
+const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '')
 const fail = []
 const files = []
 const walk = (d) => readdirSync(d).forEach((f) => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p) })
@@ -26,16 +27,16 @@ for (const lang of ['', 'ar/'])
     const home = readFileSync(join(dist, lang ? 'ar.html' : 'index.html'), 'utf8')
     const section = home.match(new RegExp(`<section class="ch" id="${app}"[\\s\\S]*?</section>`))?.[0] ?? ''
     if (!section.includes(`https://apps.apple.com/app/id${id}"`)) fail.push(`${lang}home: ${app} does not link to id${id}`)
+    if (app === 'barq' && !section.includes(`${base}/${lang}barq/computer"`)) fail.push(`${lang}home: Barq does not link to its computer page`)
     for (const kind of ['', '/privacy', '/support']) if (!existsSync(join(dist, `${lang}${app}${kind}.html`))) fail.push(`missing page /${lang}${app}${kind}`)
   }
 
 // 3. Every internal link leads somewhere, and nothing loads from another host.
 const sent = new Set((existsSync(join(dist, '_redirects')) ? readFileSync(join(dist, '_redirects'), 'utf8') : '').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(/\s+/)[0]))
-const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '')
 for (const p of pages) {
   const html = readFileSync(p, 'utf8')
   for (const [, tag, url] of html.matchAll(/<(a|img|link|script)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
-    if (/^(mailto:|#)/.test(url)) continue
+    if (/^(mailto:|data:|#)/.test(url)) continue
     if (/^https?:/.test(url)) { if (tag === 'img' || tag === 'script') fail.push(`${p}: loads ${url}`); continue }
     const path = url.slice(base.length).split(/[?#]/)[0]
     const file = path === '/' || path === '' ? 'index.html' : path.slice(1)
