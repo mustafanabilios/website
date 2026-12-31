@@ -1,4 +1,5 @@
 import { BufferAttribute, BufferGeometry, Mesh, ShaderMaterial, Vector2 } from 'three'
+import { HUES, LAST } from '../content/palette'
 import { COMMON } from './glsl'
 import { U, smooth, type Frame, type Sculpture } from './shared'
 
@@ -18,11 +19,11 @@ export class Backdrop implements Sculpture {
       vertexShader: `void main(){ gl_Position=vec4(position.xy,1.,1.); }`,
       fragmentShader: /* glsl */ `
         uniform vec2 uRes,uCenter; uniform float uTime,uEnd,uFocusHue,uGlow,uFloor;
-        uniform vec3 uBg,uA,uB,uHues[5];
+        uniform vec3 uBg,uA,uB,uHues[${HUES.length}];
         ${COMMON}
-        vec3 hueAt(float x){ // x 0..1 across the screen, five lights
+        vec3 hueAt(float x){ // x 0..1 across the screen, one light for each app
           vec3 c=vec3(0.); float w=0.;
-          for(int i=0;i<5;i++){ float k=exp(-pow((x-(float(i)+.5)/5.)*6.2,2.)); c+=uHues[i]*k*(abs(uFocusHue-float(i))<.5?2.2:1.); w+=k; }
+          for(int i=0;i<${HUES.length};i++){ float k=exp(-pow((x-(float(i)+.5)/${HUES.length}.)*${(HUES.length * 1.24).toFixed(2)},2.)); c+=uHues[i]*k*(abs(uFocusHue-float(i))<.5?2.2:1.); w+=k; }
           return c/max(w,.35);
         }
         void main(){
@@ -57,7 +58,7 @@ export class Backdrop implements Sculpture {
   set floor(y: number) { this.mat.uniforms.uFloor!.value = y }
 
   update(f: Frame) {
-    this.mat.uniforms.uEnd!.value = smooth(5.15, 5.95, f.t)
+    this.mat.uniforms.uEnd!.value = smooth(LAST - 0.85, LAST - 0.05, f.t)
     this.mat.uniforms.uGlow!.value = f.intro * (0.5 + 0.5 * smooth(0.2, 0.8, f.t)) // the signature stands on near black
   }
 }

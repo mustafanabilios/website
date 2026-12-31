@@ -1,6 +1,8 @@
 import { Euler, Group, LinearSRGBColorSpace, NoToneMapping, type Object3D, PerspectiveCamera, Scene, Vector2, WebGLRenderer } from 'three'
 import { Backdrop } from './backdrop'
 import { BloomSphere } from './bloom-sphere'
+import { LAST } from '../content/palette'
+import { GoldenLine, OPEN } from './golden-line'
 import { Growth } from './growth'
 import { Lens } from './lens'
 import { Nodes } from './nodes'
@@ -33,6 +35,7 @@ export class Stage {
   private nodes = new Nodes()
   private sphere = new BloomSphere()
   private growth = new Growth()
+  private line = new GoldenLine()
 
   private w = 1
   private h = 1
@@ -75,10 +78,10 @@ export class Stage {
     this.nodes.group.traverse((c) => c.renderOrder === 3 && c.layers.set(1))
     asGlass(this.sphere.group.children[1]!)
 
-    this.rig.add(this.dust.points, this.dust.web, this.name.group, this.vault.group, this.nodes.group, this.lens.group, this.lens.subs, this.sphere.group, this.sphere.orbit, this.growth.group)
+    this.rig.add(this.dust.points, this.dust.web, this.name.group, this.vault.group, this.nodes.group, this.lens.group, this.lens.subs, this.sphere.group, this.sphere.orbit, this.growth.group, this.line.group)
     this.scene.add(this.back.mesh, this.rig)
     this.cam.position.z = Z
-    this.parts = [this.back, this.dust, this.name, this.vault, this.nodes, this.lens, this.sphere, this.growth]
+    this.parts = [this.back, this.dust, this.name, this.vault, this.nodes, this.lens, this.sphere, this.growth, this.line]
     this.resize(true)
   }
 
@@ -91,7 +94,7 @@ export class Stage {
   }
 
   enter() { this.introTo = 1; if (this.still) this.intro = 1 }
-  mirror(rtl: boolean, now = false) { this.sideTo = rtl ? -1 : 1; if (now) this.side = this.sideTo }
+  mirror(rtl: boolean, now = false) { this.sideTo = rtl ? -1 : 1; this.line.speak(rtl ? 'ar' : 'en'); if (now) this.side = this.sideTo }
   point(x: number, y: number) { this.pointer.set(x, y) }
   /** Height of the last horizon, as a share of the screen from its middle. The story keeps it under the index. */
   horizon = -0.42
@@ -193,7 +196,7 @@ export class Stage {
 
   /** Cross-fade the whole light rig. */
   private light(t: number) {
-    const i = Math.min(5, Math.floor(t)), k = smooth(0.15, 0.85, t - i)
+    const i = Math.min(LAST - 1, Math.floor(t)), k = smooth(0.15, 0.85, t - i)
     const a = LINEAR[i]!, b = LINEAR[i + 1]!
     // two far-apart hues meet in grey, so the lamps dim while they change places
     const dip = 1 - 0.6 * Math.sin(Math.PI * k)
@@ -207,7 +210,7 @@ export class Stage {
   /** Where the sculpture stands on the page, and how each one is turned. */
   private pose(t: number, local: number[]) {
     const wide = this.cam.aspect > 1.02
-    const end = smooth(5.1, 5.9, t)
+    const end = smooth(LAST - 0.9, LAST - 0.1, t)
     const first = 1 - smooth(0.2, 0.9, t)
     const sx = wide ? lerp(0.385 + first * 0.095, 0, end) * this.side : 0
     const sy = wide ? 0.02 * (1 - end) : lerp(1 - (0.58 * (this.sight || this.h)) / this.h, 0, end)
@@ -236,9 +239,14 @@ export class Stage {
     u.uAspect.value = this.cam.aspect
     u.uFloor.value = floor - sy / 2
     u.uFocus.value = Z
+    this.line.low = !wide
+    u.uLow.value = wide ? 0 : 1
+    this.line.floor = u.uFloor.value * u.uView.value
+    this.line.span = u.uView.value * this.cam.aspect * 1.3
 
     const T = this.time, m = this.side, l = (i: number) => local[i] ?? 0
     const lx = this.lean.x * 0.22, ly = -this.lean.y * 0.14
+    const flat = smooth(OPEN[0], OPEN[1], l(6)) // the tower leans; the sentence faces you
     const turn: [number, number, number][] = [
       [0.03 + ly * 1.3 - l(0) * 0.1, (Math.sin(T * 0.32) * 0.2 - l(0) * 0.35) * m + lx * 1.5, 0],
       [0.2 + ly, (-0.62 + l(1) * 0.42 + Math.sin(T * 0.3) * 0.07) * m + lx, 0],
@@ -246,9 +254,10 @@ export class Stage {
       [0.09 + ly, (-0.74 + l(3) * 0.26 + Math.sin(T * 0.26) * 0.05) * m + lx, 0],
       [ly * 0.7, lx, 0],
       [0.12 + ly, T * 0.06 + l(5) * 1.3 + lx, 0],
+      [lerp(0.17, 0.02, flat) + ly * lerp(1, 0.6, flat), lx * lerp(1, 0.9, flat), lerp(0.07, 0, flat) * m],
       [0, 0, 0],
     ]
-    const g = [this.name.group, this.vault.group, this.nodes.group, this.lens.group, this.sphere.group, this.growth.group]
+    const g = [this.name.group, this.vault.group, this.nodes.group, this.lens.group, this.sphere.group, this.growth.group, this.line.group]
     turn.forEach((q, i) => {
       this.e.set(q[0], q[1], q[2])
       if (g[i]) g[i]!.rotation.copy(this.e)

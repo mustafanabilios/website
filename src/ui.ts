@@ -1,8 +1,10 @@
 import gsap from 'gsap'
 import { APPS } from './content/apps'
+import { LAST } from './content/palette'
 import { EMAIL, UI } from './content/site'
 import { chapterNames } from './views/home'
 import { href, type Route } from './route'
+import { long } from './views/parts'
 
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -55,7 +57,7 @@ export function openIndex(r: Route, current: number, on: { jump: (i: number) => 
   d.className = 'sheet'
   d.setAttribute('aria-label', UI.index[l])
   d.innerHTML = `<div class="sheet-top"><b>${UI.mark[l]}</b><button type="button" data-close>${UI.close[l]}</button></div>
-  <ol>${chapterNames(l).map((n, i) => `<li><a href="${i > 0 && i < 6 ? href({ kind: 'home', lang: l, app: APPS[i - 1]!.id }) : href({ kind: 'home', lang: l }) + '#' + ids[i]}" data-go="${i}" style="--c:${hues[i]}"${i === current ? ' aria-current="true"' : ''}><bdi>${n}</bdi></a></li>`).join('')}</ol>
+  <ol>${chapterNames(l).map((n, i) => `<li><a href="${i > 0 && i < LAST ? href({ kind: 'home', lang: l, app: APPS[i - 1]!.id }) : href({ kind: 'home', lang: l }) + '#' + ids[i]}" data-go="${i}"${i > 0 && i < LAST ? long(n) : ''} style="--c:${hues[i]}"${i === current ? ' aria-current="true"' : ''}><bdi>${n}</bdi></a></li>`).join('')}</ol>
   <p class="sheet-foot"><a href="${href({ kind: 'doc', lang: l, doc: 'support' })}" data-nav>${UI.support[l]}</a><a href="${href({ kind: 'doc', lang: l, doc: 'privacy' })}" data-nav>${UI.privacy[l]}</a><a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></p>`
   document.body.append(d)
   d.addEventListener('close', () => { d.remove(); on.close() })

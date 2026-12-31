@@ -35,8 +35,8 @@ export const UI = {
 
 export const HERO = {
   lines: {
-    en: ['Five apps.', 'One obsession.'],
-    ar: ['خمسة تطبيقات.', 'شغف واحد بالتفاصيل.'],
+    en: ['Six apps.', 'One obsession.'],
+    ar: ['ستة تطبيقات.', 'شغف واحد بالتفاصيل.'],
   },
   body: {
     en: 'Built solo by physician & iOS craftsman Mustafa Nabil — focused tools that respect your time, privacy, and device.',
@@ -44,6 +44,9 @@ export const HERO = {
   },
   cta: { en: 'Explore the suite', ar: 'استكشف التطبيقات' },
 }
+
+/** What the tower of writing in the last chapter comes down to: JustSummarize's own tagline. */
+export const SENTENCE: Text = { en: 'Read less. Know more.', ar: 'اقرأ أقل. اعرف أكثر.' }
 
 export const FINALE = {
   title: { en: 'Studio index', ar: 'فهرس الاستوديو' },
@@ -57,10 +60,10 @@ export const FINALE = {
 
 export const META = {
   home: {
-    title: { en: 'Mustafa Nabil: five iOS apps, one obsession', ar: 'مصطفى نبيل: خمسة تطبيقات iOS وشغف واحد' },
+    title: { en: 'Mustafa Nabil: six iOS apps, one obsession', ar: 'مصطفى نبيل: ستة تطبيقات iOS وشغف واحد' },
     description: {
-      en: 'The studio of Mustafa Nabil, physician and solo iOS developer. Tanzeel, Barq, Merula, Rafe and BabyMeter: focused iPhone apps that respect your time, privacy and device.',
-      ar: 'استوديو مصطفى نبيل، طبيب ومطوّر iOS مستقل. Tanzeel وبرق وميرولا وRafe وBabyMeter: تطبيقات آيفون مركّزة تحترم وقتك وخصوصيتك وجهازك.',
+      en: 'The studio of Mustafa Nabil, physician and solo iOS developer. Tanzeel, Barq, Merula, Rafe, BabyMeter and JustSummarize: focused iPhone apps that respect your time, privacy and device.',
+      ar: 'استوديو مصطفى نبيل، طبيب ومطوّر iOS مستقل. Tanzeel وبرق وميرولا وRafe وBabyMeter وJustSummarize: تطبيقات آيفون مركّزة تحترم وقتك وخصوصيتك وجهازك.',
     },
   },
   privacy: {
@@ -73,8 +76,8 @@ export const META = {
   support: {
     title: { en: 'Support | Mustafa Nabil', ar: 'الدعم | مصطفى نبيل' },
     description: {
-      en: 'Help with Tanzeel, Barq, Merula, Rafe and BabyMeter, and a direct address to the person who makes them.',
-      ar: 'مساعدة في Tanzeel وبرق وميرولا وRafe وBabyMeter، وعنوان مباشر لمن يصنعها.',
+      en: 'Help with Tanzeel, Barq, Merula, Rafe, BabyMeter and JustSummarize, and a direct address to the person who makes them.',
+      ar: 'مساعدة في Tanzeel وبرق وميرولا وRafe وBabyMeter وJustSummarize، وعنوان مباشر لمن يصنعها.',
     },
   },
 }

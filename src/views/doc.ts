@@ -1,8 +1,8 @@
-import { ALL_APPS, appById, hasChapter, type Lang } from '../content/apps'
+import { APPS, appById, type Lang } from '../content/apps'
 import { PRIVACY, SUPPORT, type Doc } from '../content/docs'
 import { COPYRIGHT, EMAIL, UI } from '../content/site'
 import { asset, href, type DocKind, type Route } from '../route'
-import { arrow, esc, header } from './parts'
+import { arrow, esc, header, long } from './parts'
 
 const COPY = {
   privacyHub: { en: 'One rule for every app: what is yours stays yours.', ar: 'قاعدة واحدة لكل التطبيقات: ما هو لك يبقى لك.' },
@@ -11,7 +11,7 @@ const COPY = {
   question: { en: 'Questions about this policy?', ar: 'لديك سؤال عن هذه السياسة؟' },
   stuck: { en: 'Still stuck?', ar: 'لم تجد الجواب؟' },
   lostTitle: { en: 'This page isn’t here.', ar: 'هذه الصفحة غير موجودة.' },
-  lostBody: { en: 'The address may have changed. The five apps are all on the first page.', ar: 'ربما تغيّر العنوان. ستجد التطبيقات الخمسة كلها في الصفحة الأولى.' },
+  lostBody: { en: 'The address may have changed. The six apps are all on the first page.', ar: 'ربما تغيّر العنوان. ستجد التطبيقات الستة كلها في الصفحة الأولى.' },
   other: { en: 'Also for', ar: 'وأيضًا' },
 } satisfies Record<string, Record<Lang, string>>
 
@@ -23,7 +23,7 @@ export const sections = (d: Doc) =>
 const mail = () => `<a class="mail" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`
 
 function picker(l: Lang, doc: DocKind, current?: string): string {
-  return `<nav class="picker" aria-label="${UI[doc][l]}">${ALL_APPS.map(
+  return `<nav class="picker" aria-label="${UI[doc][l]}">${APPS.map(
     (a) => `<a href="${href({ kind: 'doc', lang: l, app: a.id, doc })}" data-nav style="--c:${a.accent}"${a.id === current ? ' aria-current="page"' : ''}><img src="${asset(`icons/${a.id}.webp`)}" width="44" height="44" alt=""><bdi>${a.word[l]}</bdi></a>`,
   ).join('')}</nav>`
 }
@@ -54,7 +54,7 @@ export function doc(r: Route): string {
   const d = (kind === 'privacy' ? PRIVACY : SUPPORT)[app.id][l]
   const alt: DocKind = kind === 'privacy' ? 'support' : 'privacy'
   return `${header(r)}<main class="doc" id="main" style="--accent:${app.accent}">
-  <h1${app.word[l].length > 10 ? ' class="long"' : ''}><bdi>${app.word[l]}</bdi> <span>${UI[kind][l]}</span></h1>
+  <h1${long(app.word[l])}><bdi>${app.word[l]}</bdi> <span>${UI[kind][l]}</span></h1>
   ${d.updated ? `<p class="date">${UI.updated[l]}: ${d.updated}</p>` : ''}
   <p class="intro">${d.intro}</p>
   <article>${sections(d)}
@@ -64,7 +64,7 @@ export function doc(r: Route): string {
   <a class="back" href="${asset(app.android)}">${UI.getAndroid[l]}${arrow}</a>` : ''}${app.computer ? `
   <a class="back" href="${href({ kind: 'computer', lang: l, app: app.id })}" data-nav>${UI.onComputer[l]}${arrow}</a>` : ''}
   <a class="back" href="${href({ kind: 'doc', lang: l, app: app.id, doc: alt })}" data-nav>${UI[alt][l]}${arrow}</a>
-  ${hasChapter(app.id) ? `<a class="back" href="${href({ kind: 'home', lang: l, app: app.id })}" data-nav>${UI.backTo[l]}${arrow}</a>` : ''}</p>
+  <a class="back" href="${href({ kind: 'home', lang: l, app: app.id })}" data-nav>${UI.backTo[l]}${arrow}</a></p>
   ${picker(l, kind, app.id)}
   ${foot(l)}
 </main>`

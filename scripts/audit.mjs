@@ -19,9 +19,8 @@ for (const p of pages) {
 }
 
 // 2. Each App Store address, exactly, on the home page and on the app's own pages.
-const ids = { tanzeel: '6840929992', barq: '6846672956', merula: '6853835989', rafe: '6821346711', babymeter: '6804593309' }
-const paper = { justsummarize: '6758664118' } // privacy and support pages only
-const known = new Set([...Object.values(ids), ...Object.values(paper)])
+const ids = { tanzeel: '6840929992', barq: '6846672956', merula: '6853835989', rafe: '6821346711', babymeter: '6804593309', justsummarize: '6758664118' }
+const known = new Set(Object.values(ids))
 for (const p of pages) for (const [, id] of readFileSync(p, 'utf8').matchAll(/apps\.apple\.com\/app\/id(\d+)/g)) if (!known.has(id)) fail.push(`${p}: unknown App Store id ${id}`)
 for (const lang of ['', 'ar/'])
   for (const [app, id] of Object.entries(ids)) {
@@ -29,16 +28,12 @@ for (const lang of ['', 'ar/'])
     const section = home.match(new RegExp(`<section class="ch" id="${app}"[\\s\\S]*?</section>`))?.[0] ?? ''
     if (!section.includes(`https://apps.apple.com/app/id${id}"`)) fail.push(`${lang}home: ${app} does not link to id${id}`)
     if (app === 'barq' && !section.includes(`${base}/${lang}barq/computer"`)) fail.push(`${lang}home: Barq does not link to its computer page`)
-    for (const kind of ['', '/privacy', '/support']) if (!existsSync(join(dist, `${lang}${app}${kind}.html`))) fail.push(`missing page /${lang}${app}${kind}`)
-  }
-
-for (const lang of ['', 'ar/'])
-  for (const [app, id] of Object.entries(paper))
-    for (const kind of ['privacy', 'support']) {
-      const file = join(dist, `${lang}${app}/${kind}.html`)
-      if (!existsSync(file)) fail.push(`missing page /${lang}${app}/${kind}`)
+    for (const kind of ['', '/privacy', '/support']) {
+      const file = join(dist, `${lang}${app}${kind}.html`)
+      if (!existsSync(file)) fail.push(`missing page /${lang}${app}${kind}`)
       else if (!readFileSync(file, 'utf8').includes(`https://apps.apple.com/app/id${id}"`)) fail.push(`${file}: does not link to id${id}`)
     }
+  }
 
 // 3. Every internal link leads somewhere, and nothing loads from another host.
 const sent = new Set((existsSync(join(dist, '_redirects')) ? readFileSync(join(dist, '_redirects'), 'utf8') : '').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(/\s+/)[0]))

@@ -1,6 +1,5 @@
 export type Lang = 'en' | 'ar'
 export type Text = Record<Lang, string>
-/** The five with a chapter on the home page, then those that only have privacy and support pages. */
 export type AppId = 'tanzeel' | 'barq' | 'merula' | 'rafe' | 'babymeter' | 'justsummarize'
 
 export interface Highlight {
@@ -12,7 +11,7 @@ export interface Highlight {
 
 export interface App {
   id: AppId
-  /** Chapter number on the home page, 1 to 5. */
+  /** Chapter number on the home page, from 1. */
   chapter: number
   store: string
   /** Official App Store name and subtitle. */
@@ -160,26 +159,30 @@ export const APPS: App[] = [
     },
     accent: '#A5ACFB',
   },
-]
-
-/** Apps without a chapter: only their privacy and support pages are here, for App Store Connect and the app itself. */
-export type PaperApp = Pick<App, 'id' | 'store' | 'name' | 'word' | 'essence' | 'accent' | 'android' | 'computer'>
-
-export const PAPER_APPS: PaperApp[] = [
   {
     id: 'justsummarize',
+    chapter: 6,
     store: store('6758664118'),
-    name: { en: 'JustSummarize', ar: 'JustSummarize' },
+    name: { en: 'JustSummarize: AI Summarizer', ar: 'JustSummarize: ملخص ذكي' },
+    subtitle: { en: 'PDF, YouTube & Article Summary', ar: 'لخّص PDF ويوتيوب والمقالات' },
     word: { en: 'JustSummarize', ar: 'JustSummarize' },
+    body: {
+      en: 'An article, a PDF, a lecture, a captioned YouTube video. JustSummarize finds the one line that matters, and tells you whether the rest is worth your time.',
+      ar: 'مقال، أو ملف PDF، أو محاضرة، أو فيديو يوتيوب عليه ترجمة. يستخرج JustSummarize السطر الأهم، ويخبرك إن كان الباقي يستحق وقتك.',
+    },
+    highlights: [
+      { figure: '0–10', text: { en: 'Worth-It Score, before you read', ar: 'درجة الجدوى، قبل أن تقرأ' } },
+      { figure: '20', text: { en: 'links at once, best first', ar: 'رابطًا دفعة واحدة، الأجدى أولًا' } },
+      { text: { en: '10 free summaries, no subscription', ar: '10 ملخصات مجانية، بلا اشتراك' } },
+      { text: { en: 'Cloud only if you allow it', ar: 'لا سحابة إلا بإذنك' } },
+    ],
+    devices: { en: 'iPhone with iOS 26 or later', ar: 'آيفون بنظام iOS 26 أو أحدث' },
     essence: {
-      en: 'Turns articles, videos, documents and any subject into a clear summary.',
-      ar: 'يحوّل المقالات والفيديوهات والمستندات وأي موضوع إلى ملخص واضح.',
+      en: 'Turns articles, documents and videos into the line that matters.',
+      ar: 'يحوّل المقالات والمستندات والفيديوهات إلى السطر الأهم.',
     },
     accent: '#FFC56B',
   },
 ]
 
-export const ALL_APPS: PaperApp[] = [...APPS, ...PAPER_APPS]
-export const hasChapter = (id: string) => APPS.some((a) => a.id === id)
-export const appById = (id: string): PaperApp | undefined => ALL_APPS.find((a) => a.id === id)
-export const chapterById = (id: string) => APPS.find((a) => a.id === id)
+export const appById = (id: string) => APPS.find((a) => a.id === id)

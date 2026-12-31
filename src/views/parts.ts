@@ -27,4 +27,7 @@ export function header(r: Route): string {
 </header>`
 }
 
+/** A name too long for the usual size gets its own. */
+export const long = (name: string) => (name.length > 10 ? ' class="long"' : '')
+
 export const isAr = (l: Lang) => l === 'ar'

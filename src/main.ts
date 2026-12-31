@@ -1,5 +1,6 @@
 import './styles.css'
 import { APPS } from './content/apps'
+import { LAST } from './content/palette'
 import type { Stage } from './gl/stage'
 import { fromLocation, href, pathOf, type Route } from './route'
 import { Story } from './story'
@@ -64,7 +65,7 @@ async function mount(r: Route, y?: number) {
 
   await Promise.race([document.fonts.ready, wait(1500)])
   const s = (story = new Story(app, still))
-  const chapter = r.app ? APPS.find((a) => a.id === r.app)!.chapter : !memory && location.hash === '#index' ? 6 : 0
+  const chapter = r.app ? APPS.find((a) => a.id === r.app)!.chapter : !memory && location.hash === '#index' ? LAST : 0
   if (y !== undefined) s.to(y)
   else s.go(chapter, true)
   // the address follows the chapter, so a copied link opens where you are
@@ -72,7 +73,7 @@ async function mount(r: Route, y?: number) {
     route = { kind: 'home', lang: route.lang, app: APPS[i - 1]?.id }
     app.dataset.r = pathOf(route)
     dress(route)
-    if (!memory) history.replaceState(history.state, '', href(route) + (i === 6 ? '#index' : ''))
+    if (!memory) history.replaceState(history.state, '', href(route) + (i === LAST ? '#index' : ''))
   }
   const st = await getStage()
   if (story !== s) return
@@ -122,7 +123,7 @@ document.addEventListener('click', (e) => {
       jump: (i) => {
         story?.hold(false)
         if (story) story.go(i)
-        else void navigate({ kind: 'home', lang: route.lang, app: APPS.find((a) => a.chapter === i)?.id }).then(() => i === 6 && story?.go(6, true))
+        else void navigate({ kind: 'home', lang: route.lang, app: APPS.find((a) => a.chapter === i)?.id }).then(() => i === LAST && story?.go(LAST, true))
       },
     })
     return

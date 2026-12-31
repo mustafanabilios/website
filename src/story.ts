@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { PALETTES } from './content/palette'
+import { LAST, PALETTES } from './content/palette'
 import type { Stage, StageState } from './gl/stage'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -10,7 +10,8 @@ ScrollTrigger.config({ ignoreMobileResize: true })
 const COLORS = PALETTES.map((p) => ({ bg: p.bg, accent: p.b }))
 COLORS[4]!.accent = '#F0937A'
 COLORS[5]!.accent = '#A5ACFB'
-COLORS[6]!.accent = '#F5F3EE'
+COLORS[6]!.accent = '#FFC56B'
+COLORS[LAST]!.accent = '#F5F3EE'
 const mixBg = COLORS.slice(0, -1).map((c, i) => gsap.utils.interpolate(c.bg, COLORS[i + 1]!.bg))
 const mixAccent = COLORS.slice(0, -1).map((c, i) => gsap.utils.interpolate(c.accent, COLORS[i + 1]!.accent))
 /** Tracking of the big Latin type, in em. Must match .word in the stylesheet. */
@@ -19,7 +20,7 @@ const ease = (x: number) => { x = Math.min(1, Math.max(0, (x - 0.15) / 0.7)); re
 
 /** Scroll is the timeline. This turns it into a chapter position, moves the words, and tints the page. */
 export class Story {
-  readonly state: StageState = { t: 0, local: new Array<number>(7).fill(0) }
+  readonly state: StageState = { t: 0, local: new Array<number>(LAST + 1).fill(0) }
   stage: Stage | null = null
   /** Called when a different chapter takes the screen. */
   onChapter: ((i: number) => void) | null = null
@@ -34,7 +35,7 @@ export class Story {
   private tick = (time: number, delta: number) => {
     this.lenis?.raf(time * 1000)
     if (this.stage) {
-      if (this.state.t > 5) this.stage.horizon = this.ground()
+      if (this.state.t > LAST - 1) this.stage.horizon = this.ground()
       this.stage.frame(delta / 1000, this.state)
     }
   }
@@ -132,7 +133,7 @@ export class Story {
 
     sections.forEach((s, i) => {
       const top = this.tops[i]!
-      if (i === 6) return
+      if (i === LAST) return
       const end = top + s.offsetHeight - vh
       const words = s.querySelectorAll('.fit')
       const rest = s.querySelectorAll('[data-in]')
@@ -146,7 +147,7 @@ export class Story {
       tl.to(rest, { opacity: 0, y: -22 * shift, duration: vh * 0.16, ease: 'power1.in', stagger: { each: vh * 0.025, from: 'end' } }, b)
       tl.to(words, { yPercent: -150 * shift, opacity: this.still ? 0 : 1, duration: vh * 0.24, ease: 'power2.in' }, b + vh * 0.08)
       const next = this.tops[i + 1]!
-      const from = b + vh * 0.02, to = i === 5 ? next + vh * 0.02 : next + vh * 0.12
+      const from = b + vh * 0.02, to = i === LAST - 1 ? next + vh * 0.02 : next + vh * 0.12
       tl.to(S, { t: i + 1, duration: to - from, ease: 'sine.inOut' }, from)
     })
     tl.set({}, {}, max)
@@ -162,17 +163,17 @@ export class Story {
     const t = this.state.t
     if (Math.abs(t - this.lastT) < 0.0008) return
     this.lastT = t
-    const i = Math.min(5, Math.floor(t)), k = ease(t - i), st = this.root.style
+    const i = Math.min(LAST - 1, Math.floor(t)), k = ease(t - i), st = this.root.style
     st.setProperty('--bg', mixBg[i]!(k))
     st.setProperty('--accent', mixAccent[i]!(k))
     st.setProperty('--at', t.toFixed(3))
-    st.setProperty('--scrim', String(1 - Math.min(1, Math.max(0, (t - 5.2) / 0.6)) * 0.75))
+    st.setProperty('--scrim', String(1 - Math.min(1, Math.max(0, (t - LAST + 0.8) / 0.6)) * 0.75))
     const now = Math.round(t)
     if (now === this.at) return
     this.at = now
     this.onChapter?.(now)
     this.app.querySelectorAll('.ch').forEach((c, j) => c.classList.toggle('on', j === now))
-    this.root.classList.toggle('last', now === 6)
+    this.root.classList.toggle('last', now === LAST)
     this.app.querySelectorAll('.rail a').forEach((a, j) => (j === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', COLORS[now]!.bg)
   }
@@ -182,7 +183,7 @@ export class Story {
   /** Scroll position where a chapter is fully set. */
   private place(i: number) {
     if (i <= 0) return 0
-    return Math.round(i === 6 ? this.tops[6]! + 2 : this.tops[i]! + this.vh * 0.42)
+    return Math.round(i === LAST ? this.tops[LAST]! + 2 : this.tops[i]! + this.vh * 0.42)
   }
 
   go(i: number, now = false) {

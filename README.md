@@ -1,6 +1,6 @@
 # mustafanabil.app
 
-The studio site for five iOS apps by Mustafa Nabil: Tanzeel, Barq, Merula, Rafe and BabyMeter. English and Arabic, one scroll, seven 3D chapters drawn entirely in code.
+The studio site for six iOS apps by Mustafa Nabil: Tanzeel, Barq, Merula, Rafe, BabyMeter and JustSummarize. English and Arabic, one scroll, eight 3D chapters drawn entirely in code.
 
 ```
 npm install
@@ -27,13 +27,13 @@ When `mustafanabil.app` is registered: add it in Cloudflare under the project's 
 | Merula | `/merula` | `/merula/support` | `/merula/privacy` |
 | Rafe | `/rafe` | `/rafe/support` | `/rafe/privacy` |
 | BabyMeter | `/babymeter` | `/babymeter/support` | `/babymeter/privacy` |
-| JustSummarize | none yet | `/justsummarize/support` | `/justsummarize/privacy` |
+| JustSummarize | `/justsummarize` | `/justsummarize/support` | `/justsummarize/privacy` |
 
 Barq also has `/barq/computer` (the box for the iPhone's address) and `/barq/connect`.
 
 `/barq/connect` is the transfer page itself, for browsers that may save straight into a folder. It belongs to the app: don't edit `public/barq/connect.*` here. Change `web/page.html` in the Barq repository and run `python3 scripts/page.py site <this folder>` there. The iPhone answers this address only, so moving the site to another domain needs a Barq update first (`trustedOrigins` in `WebServer.swift`).
 
-Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover every app and the site itself. JustSummarize has no chapter on the home page, only these two pages: it is in `PAPER_APPS` in `src/content/apps.ts`.
+Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover every app and the site itself.
 
 ## Barq for Android
 

@@ -23,7 +23,7 @@ export const LIGHT = { uBg: U.uBg, uA: U.uA, uB: U.uB, uC: U.uC, uKey: U.uKey, u
 export interface Frame {
   time: number
   dt: number
-  /** Chapter position, 0 to 6. Whole numbers are the held poses. */
+  /** Chapter position, 0 to 7. Whole numbers are the held poses. */
   t: number
   /** Progress inside each chapter, 0 to 1. */
   local: number[]

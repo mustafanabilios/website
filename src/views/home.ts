@@ -1,7 +1,8 @@
 import { APPS, type App, type Lang } from '../content/apps'
+import { LAST } from '../content/palette'
 import { COPYRIGHT, EMAIL, FINALE, HERO, SOCIAL, UI } from '../content/site'
 import { asset, href, type Route } from '../route'
-import { arrow, esc, header, laptop, phone } from './parts'
+import { arrow, esc, header, laptop, long, phone } from './parts'
 
 /** A word set across the full measure. `data-fit` lines get their size from story.ts. */
 const word = (a: App, l: Lang) => {
@@ -31,13 +32,13 @@ function chapter(a: App, l: Lang): string {
 }
 
 function finale(l: Lang): string {
-  return `<section class="ch end" id="index" data-ch="6" aria-labelledby="end-title">
+  return `<section class="ch end" id="index" data-ch="${LAST}" aria-labelledby="end-title">
   <div class="endcopy">
     <h2 class="end-title" id="end-title">${FINALE.title[l]}</h2>
     <ul class="dir">${APPS.map(
       (a) => `<li style="--c:${a.accent}" data-hue="${a.chapter}">
       <img src="${asset(`icons/${a.id}.webp`)}" width="56" height="56" alt="" loading="lazy" decoding="async">
-      <div class="dir-name"><h3><bdi>${a.word[l]}</bdi></h3><p>${a.essence[l]}</p></div>
+      <div class="dir-name"><h3${long(a.word[l])}><bdi>${a.word[l]}</bdi></h3><p>${a.essence[l]}</p></div>
       <a class="dir-ch" href="${href({ kind: 'home', lang: l, app: a.id })}" data-jump="${a.chapter}">${UI.backTo[l]}</a>
       <a class="dir-store" href="${a.store}" rel="noopener" data-magnetic aria-label="${esc(a.name[l])}, ${UI.openStore[l]}"><span>${UI.appStore[l]}</span>${arrow}</a>
     </li>`,
@@ -65,7 +66,7 @@ export function home(r: Route): string {
   return `<a class="skip" href="#tanzeel" data-jump="1">${UI.skip[l]}</a>
 ${header(r)}
 <nav class="rail" aria-label="${UI.chapters[l]}"><ol>${names
-    .map((n, i) => `<li><a href="#${i === 0 ? 'studio' : i === 6 ? 'index' : APPS[i - 1]!.id}" data-jump="${i}"><span class="n" dir="ltr">0${i}</span><span class="t"><bdi>${n}</bdi></span></a></li>`)
+    .map((n, i) => `<li><a href="#${i === 0 ? 'studio' : i === LAST ? 'index' : APPS[i - 1]!.id}" data-jump="${i}"><span class="n" dir="ltr">0${i}</span><span class="t"><bdi>${n}</bdi></span></a></li>`)
     .join('')}</ol><i class="thumb"></i></nav>
 <main class="story">
 <section class="ch" id="studio" data-ch="0" aria-labelledby="hero-title">

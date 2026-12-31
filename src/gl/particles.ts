@@ -1,5 +1,7 @@
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, LineSegments, Matrix3, Points, ShaderMaterial, Vector3 } from 'three'
+import { HUES, LAST } from '../content/palette'
 import { COMMON } from './glsl'
+import { FALL_GLSL, FOLD, OPEN, PITCH, RADIUS, ROWS } from './golden-line'
 import { LINEAR } from './palette'
 import { U, smooth, type Frame, type Sculpture } from './shared'
 
@@ -13,8 +15,8 @@ vec3 growth(float k,float u){ // five percentile curves, wound upward around one
 }`
 
 const SHAPES = /* glsl */ `
-uniform float uTime,uT,uView,uAspect,uFloor,uName; uniform float uLocal[7]; uniform mat3 uRot[7]; uniform vec3 uNode;
-${COMMON}${GROWTH_GLSL}
+uniform float uTime,uT,uView,uAspect,uFloor,uName,uLow; uniform float uLocal[${LAST + 1}]; uniform mat3 uRot[${LAST + 1}]; uniform vec3 uNode;
+${COMMON}${GROWTH_GLSL}${FALL_GLSL}
 vec3 bez(vec3 a,vec3 b,vec3 c,float u){ return mix(mix(a,b,u),mix(b,c,u),u); }
 vec3 arcMid(float k){ float q=k/7.*TAU+.6; return vec3(-.35*sin(q),1.25*cos(q)*(1.+.2*sin(k*3.)),1.25*sin(q)); }
 // xyz: position, w: strength. m picks the colour: 0 accent, 1 second, 2 pale.
@@ -59,6 +61,17 @@ vec4 shape(int i,vec4 r,vec3 home,out float m){
     if(r.w<.6){ float k=floor(r.x*5.); float u=fract(r.y+t*.018); p=growth(k,u)+(vec3(r.z,fract(r.z*17.),fract(r.z*43.))-.5)*.05; s=smoothstep(0.,.05,u)*smoothstep(1.,.85,u)*.8; m=.2+u*1.2; }
     else { p=normalize(r.xyz-.5)*(2.4+3.*fract(r.x*7.7)); s=.55*(.5+.5*sin(t*(1.+r.z*2.)+r.y*40.)); m=2.; }
   }
+  else if(i==6){ // letters come loose, fall into the gold, and rise off it as sparks
+    float l=uLocal[6],fo=smoothstep(${FOLD[0]},${FOLD[1]},l),op=smoothstep(${OPEN[0]},${OPEN[1]},l);
+    if(r.w<.62){
+      float row=floor(r.x*${ROWS * 2 + 1}.)-${ROWS}.; float k=fall(abs(row)/${ROWS}.,fo); float loose=pow(fract(r.z*7.7),3.);
+      float a=r.y*TAU+t*(.10+.06*r.z)+k*k*3.; float R=${RADIUS}+.10+loose*.75*(1.-k)+.45*sin(PI*k)*abs(row)/${ROWS}.;
+      vec3 ring=vec3(sin(a)*R,row*${PITCH}*(1.-uLow*.38)*(1.-k)+(fract(r.z*17.)-.5)*.16-loose*.10*sin(t*.6+r.x*40.),cos(a)*R);
+      float up=fract(r.z+t*(.05+.07*r.x)); float v=(r.y+fract(r.y*37.7+r.x)-1.); float x=v*2.5; float sway=sin(t*.8+r.x*50.)*.14*up; float tall=(1.-v*v)*(.20+1.25*pow(fract(r.x*31.),2.));
+      vec3 rise=vec3(x+sway,(fract(r.z*17.)-.5)*.24+up*tall,(fract(r.z*43.)-.5)*.7);
+      p=mix(ring,rise,op); p.y+=uLow*(.10+.26*(1.-op)); s=mix(mix(.34,.95,k)*(.45+.55*smoothstep(-1.,1.,cos(a))),(1.-up)*(1.-up)*smoothstep(0.,.10,up)*(.35+.6*r.x)*(1.-v*v),op); m=k>.6?1.+r.z*.35:(r.z<.6?.02:2.);
+    } else { p=normalize(r.xyz-.5)*(2.1+2.8*fract(r.y*9.7)); s=.32*(.5+.5*sin(t*(.5+r.z)+r.x*40.)); m=r.z<.5?.02:2.; }
+  }
   else { // settled over the horizon
     float x=(r.x-.5)*uAspect*1.05; float h=pow(r.y,5.)*.34+.002;
     h+=fract(r.z+t*.01)*.05*r.w; float R=8.;
@@ -74,7 +87,7 @@ vec3 scatter(vec3 p,vec4 r,float e,float i){
 export class Particles implements Sculpture {
   readonly points: Points
   readonly web: LineSegments
-  readonly rot = Array.from({ length: 7 }, () => new Matrix3())
+  readonly rot = Array.from({ length: LAST + 1 }, () => new Matrix3())
   readonly uniforms
 
   constructor(home: Float32Array, count: number) {
@@ -86,7 +99,7 @@ export class Particles implements Sculpture {
     this.uniforms = {
       ...U,
       uT: { value: 0 },
-      uLocal: { value: new Array<number>(7).fill(0) },
+      uLocal: { value: new Array<number>(LAST + 1).fill(0) },
       uRot: { value: this.rot },
       uNode: { value: NODE },
       uPx: { value: 900 },
@@ -96,6 +109,7 @@ export class Particles implements Sculpture {
       uAspect: { value: 1.6 },
       uFloor: { value: -0.27 },
       uName: { value: 1 },
+      uLow: { value: 0 },
       uShow: { value: 0 },
       uCa: { value: col('a') },
       uCb: { value: col('b') },
@@ -107,14 +121,14 @@ export class Particles implements Sculpture {
       blending: AdditiveBlending,
       uniforms: this.uniforms,
       vertexShader: /* glsl */ `
-        attribute vec4 aR; uniform float uPx,uDot,uFocus,uShow; uniform vec3 uCa[7],uCb[7],uCc[7],uHues[5];
+        attribute vec4 aR; uniform float uPx,uDot,uFocus,uShow; uniform vec3 uCa[${LAST + 1}],uCb[${LAST + 1}],uCc[${LAST + 1}],uHues[${HUES.length}];
         varying vec3 vC; ${SHAPES}
         vec3 tone(int i,float m,float x){
-          if(i==6) return uHues[int(clamp(x*5.,0.,4.))];
+          if(i==${LAST}) return uHues[int(clamp(x*${HUES.length}.,0.,${HUES.length - 1}.))];
           return m<1.?mix(uCa[i],uCb[i],m):mix(uCb[i],uCc[i],m-1.);
         }
         void main(){
-          int i=int(min(floor(uT),5.)); float f=uT-float(i);
+          int i=int(min(floor(uT),${LAST - 1}.)); float f=uT-float(i);
           float d=aR.w*.34; float e=smoothstep(d,d+.66,f);
           float ma,mb; vec4 A=shape(i,aR,position,ma),B=shape(i+1,aR,position,mb);
           vec3 p=scatter(mix(A.xyz,B.xyz,e),aR,e,float(i));

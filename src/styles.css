@@ -79,6 +79,8 @@ html.js.ready .curtain i { opacity: 0; transition: opacity .2s; }
 .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; pointer-events: none; }
 .js .ch:not(.end) { height: 240svh; margin-bottom: -70svh; }
 .js .ch:nth-last-of-type(2) { margin-bottom: -40svh; }
+/* the tower needs longer to fall and turn into a sentence */
+.js #justsummarize { height: 300svh; }
 .copy { width: min(43vw, 640px, 88svh); margin-inline-start: var(--pad); padding-top: 3svh; }
 .copy.hero { width: min(50vw, 900px, 108svh); }
 .ch.on .copy { pointer-events: auto; }
@@ -146,8 +148,9 @@ html:not(.js) .word { --fs: 58; }
 .dir li::before { content: ''; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--c); transform: scaleX(0); transform-origin: 0 0; transition: transform .8s var(--out); }
 [dir=rtl] .dir li::before { transform-origin: 100% 0; }
 .dir img { display: block; border-radius: 23%; }
-.dir-name { display: grid; grid-template-columns: clamp(236px, 24vw, 340px) minmax(0, 1fr); align-items: center; gap: 4px 24px; }
-.dir h3 { font: 800 clamp(22px, 2.25vw, 32px)/1.1 var(--display); letter-spacing: -.03em; text-transform: uppercase; transition: color .4s; }
+.dir-name { display: grid; grid-template-columns: clamp(240px, 25vw, 366px) minmax(0, 1fr); align-items: center; gap: 4px 24px; }
+/* sized so the longest name keeps to its column */
+.dir h3 { font: 800 clamp(15.5px, 1.66vw, 24px)/1.1 var(--display); letter-spacing: -.03em; text-transform: uppercase; transition: color .4s; }
 [lang=ar] .dir h3 { letter-spacing: 0; line-height: 1.35; }
 .dir p { font-size: 15.5px; line-height: 1.5; color: var(--soft); text-wrap: balance; }
 .dir-ch { font-size: 14px; line-height: 44px; color: var(--soft); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 5px; }
@@ -181,8 +184,9 @@ html:not(.js) .word { --fs: 58; }
 .sheet-top b { font: 800 15px/44px var(--display); text-transform: uppercase; }
 .sheet-top button { min-height: 44px; padding-inline: 6px; }
 .sheet ol { margin-block: auto; }
-.sheet ol a { display: flex; align-items: baseline; gap: .5em; padding: .05em 0; font: 800 clamp(28px, min(8.6vw, 8.8svh), 92px)/1.08 var(--display); letter-spacing: -.04em; text-transform: uppercase; color: var(--soft); transition: color .3s, translate .5s var(--out); }
-[lang=ar] .sheet ol a { letter-spacing: 0; line-height: 1.24; font-size: clamp(28px, min(8.6vw, 7.6svh), 84px); }
+.sheet ol a { display: flex; align-items: baseline; gap: .5em; padding: .05em 0; font: 800 clamp(24px, min(7.4vw, 7.6svh), 84px)/1.08 var(--display); letter-spacing: -.04em; text-transform: uppercase; color: var(--soft); transition: color .3s, translate .5s var(--out); }
+[lang=ar] .sheet ol a { letter-spacing: 0; line-height: 1.24; font-size: clamp(24px, min(7.8vw, 6.7svh), 76px); }
+.sheet ol a.long { font-size: min(6vw, 7.6svh, 84px); }
 .sheet ol a:hover, .sheet ol a:focus-visible, .sheet ol a[aria-current] { color: var(--c); }
 @media (hover: hover) { .sheet ol a:hover { translate: 14px 0; } [dir=rtl] .sheet ol a:hover { translate: -14px 0; } }
 .sheet-foot { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; color: var(--soft); }
@@ -270,7 +274,8 @@ html:not(.js) .word { --fs: 58; }
   .dir li { grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 15px; padding: 15px 0 7px; row-gap: 0; }
   .dir img { width: 52px; height: 52px; }
   .dir-name { display: block; }
-  .dir h3 { font-size: clamp(16px, 4.8vw, 27px); }
+  .dir h3 { font-size: clamp(15px, 4.4vw, 26px); }
+  .dir h3.long { font-size: clamp(12px, 3.6vw, 26px); }
   .dir p { font-size: 14.5px; }
   .dir-ch { grid-column: 2; grid-row: 2; justify-self: start; }
   .dir-store { width: 48px; height: 48px; padding: 0; }
