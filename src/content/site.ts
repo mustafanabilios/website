@@ -1,11 +1,11 @@
 import type { Text } from './apps'
 
 export const SITE = 'https://mustafanabil.app'
-export const EMAIL = 'mustafanabil@outlook.com'
+export const EMAIL = 'mustafanabilinvesting@gmail.com'
 export const COPYRIGHT = '© 2026 MustafaNabil'
 
-/** Put the full profile address in `url` and the handle becomes a link everywhere. */
-export const SOCIAL: { handle: string; url: string | null } = { handle: '@mustafanabilapps', url: null }
+/** His account on X. Without a `url` the handle shows as plain text. */
+export const SOCIAL: { handle: string; url: string | null } = { handle: '@mustafanabil93', url: 'https://x.com/mustafanabil93' }
 
 export const UI = {
   mark: { en: 'Mustafa Nabil', ar: 'مصطفى نبيل' },

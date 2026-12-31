@@ -46,7 +46,7 @@ function finale(l: Lang): string {
       <p class="maker-id"><b>${FINALE.makerName[l]}</b><span>${FINALE.makerRole[l]}</span></p>
       <p class="maker-note">${FINALE.makerNote[l]}</p>
       <p class="maker-write"><a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>${
-        SOCIAL.url ? `<a href="${SOCIAL.url}" rel="me noopener" dir="ltr">${SOCIAL.handle}</a>` : `<span dir="ltr">${SOCIAL.handle}</span>`
+        SOCIAL.url ? `<a href="${SOCIAL.url}" rel="me noopener" dir="ltr" aria-label="X: ${SOCIAL.handle}">${SOCIAL.handle}</a>` : `<span dir="ltr">${SOCIAL.handle}</span>`
       }</p>
     </div>
     <footer class="foot">
