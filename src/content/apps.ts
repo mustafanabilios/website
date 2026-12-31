@@ -1,0 +1,158 @@
+export type Lang = 'en' | 'ar'
+export type Text = Record<Lang, string>
+export type AppId = 'tanzeel' | 'barq' | 'merula' | 'rafe' | 'babymeter'
+
+export interface Highlight {
+  /** The short line itself. */
+  text: Text
+  /** Optional measured figure shown large in front of the line. */
+  figure?: string
+}
+
+export interface App {
+  id: AppId
+  /** Chapter number on the home page, 1 to 5. */
+  chapter: number
+  store: string
+  /** Official App Store name and subtitle. */
+  name: Text
+  subtitle: Text
+  /** The word set across the whole column. `stretch` is how it is drawn in Arabic lettering. */
+  word: Text
+  stretch?: string
+  body: Text
+  highlights: Highlight[]
+  devices: Text
+  /** One line for the studio index. */
+  essence: Text
+  accent: string
+}
+
+const store = (id: string) => `https://apps.apple.com/app/id${id}`
+
+export const APPS: App[] = [
+  {
+    id: 'tanzeel',
+    chapter: 1,
+    store: store('6840929992'),
+    name: { en: 'Tanzeel: File Manager & Unzip', ar: 'Tanzeel: مدير الملفات وفك ZIP' },
+    subtitle: { en: 'Unzip files & save from links', ar: 'فك ZIP واحفظ من الروابط' },
+    word: { en: 'Tanzeel', ar: 'Tanzeel' },
+    body: {
+      en: 'Lock the screen, switch apps, lose the Wi-Fi. Tanzeel keeps saving your file in the background, picks up where it stopped, and unpacks the ZIP in one tap.',
+      ar: 'اقفل الشاشة أو انتقل إلى تطبيق آخر أو انقطع الواي فاي: يواصل Tanzeel حفظ الملفات في الخلفية، ويكمل من حيث توقف، ثم يفك الضغط بلمسة واحدة.',
+    },
+    highlights: [
+      { text: { en: 'Keeps saving with the screen locked', ar: 'حفظ الملفات في الخلفية والشاشة مقفلة' } },
+      { text: { en: 'ZIP archives unpacked in one tap', ar: 'فك ضغط الأرشيف بلمسة' } },
+      { text: { en: 'A browser built in', ar: 'متصفح مدمج' } },
+      { text: { en: 'An organized media player', ar: 'مشغّل وسائط منظّم' } },
+    ],
+    devices: { en: 'iPhone with iOS 26 or later', ar: 'آيفون بنظام iOS 26 أو أحدث' },
+    essence: {
+      en: 'Saves big files in the background and unpacks them.',
+      ar: 'يحفظ الملفات الكبيرة في الخلفية ويفك ضغطها.',
+    },
+    accent: '#38BDF8',
+  },
+  {
+    id: 'barq',
+    chapter: 2,
+    store: store('6846672956'),
+    name: { en: 'Barq: Fast File Transfer', ar: 'برق: نقل ملفات سريع' },
+    subtitle: { en: 'Send photos & videos nearby', ar: 'أرسل الصور والفيديو لمن حولك' },
+    word: { en: 'Barq', ar: 'برق' },
+    stretch: 'بـــرق',
+    body: {
+      en: 'Two phones, side by side, talking directly over local Wi-Fi. Photos, videos and whole libraries cross in full original quality, with no cloud and no internet in between.',
+      ar: 'هاتفان متجاوران يتصلان مباشرة عبر الواي فاي المحلي. تنتقل الصور والفيديو والمكتبات الكاملة بجودتها الأصلية، بلا سحابة وبلا إنترنت بينهما.',
+    },
+    highlights: [
+      { figure: '70–80 MB/s', text: { en: 'at best, iPhone to iPhone', ar: 'في أفضل الأحوال بين آيفون وآيفون' } },
+      { figure: '35–45 MB/s', text: { en: 'at best, iPhone to Android', ar: 'في أفضل الأحوال بين آيفون وأندرويد' } },
+      { text: { en: 'Original quality, zero compression', ar: 'الجودة الأصلية بلا أي ضغط' } },
+      { text: { en: 'No cloud, no internet, no account', ar: 'بلا سحابة ولا إنترنت ولا حساب' } },
+    ],
+    devices: { en: 'iPhone, with a companion app for Android', ar: 'آيفون، ومعه تطبيق مرافق للأندرويد' },
+    essence: {
+      en: 'Sends photos and videos straight to the phone beside you.',
+      ar: 'يرسل الصور والفيديو مباشرة إلى الهاتف الذي بجانبك.',
+    },
+    accent: '#FDE047',
+  },
+  {
+    id: 'merula',
+    chapter: 3,
+    store: store('6853835989'),
+    name: { en: 'Merula: Video Player', ar: 'ميرولا: مشغل فيديو' },
+    subtitle: { en: 'Plays MKV, finds subtitles', ar: 'يشغل MKV ويجد لك الترجمة' },
+    word: { en: 'Merula', ar: 'ميرولا' },
+    stretch: 'ميـرولا',
+    body: {
+      en: 'Open a film and press play. Merula handles the format, finds the subtitles, shows two languages at once if you like, and returns to the exact second you left.',
+      ar: 'افتح الفيلم واضغط تشغيل. تتولى ميرولا الصيغة، وتجد الترجمة، وتعرض لغتين معًا إن أردت، وتعود إلى الثانية نفسها التي توقفت عندها.',
+    },
+    highlights: [
+      { figure: '23+', text: { en: 'video and audio formats', ar: 'صيغة فيديو وصوت' } },
+      { text: { en: 'Subtitles from OpenSubtitles and SubDL', ar: 'ترجمات من OpenSubtitles وSubDL' } },
+      { text: { en: 'Picture in Picture and background audio', ar: 'صورة داخل صورة وصوت في الخلفية' } },
+      { text: { en: 'No ads, no account, no tracking', ar: 'بلا إعلانات ولا حساب ولا تتبّع' } },
+    ],
+    devices: { en: 'iPhone, iPhone Duo and iPad with iOS 18 or later', ar: 'آيفون وiPhone Duo وآيباد بنظام iOS 18 أو أحدث' },
+    essence: {
+      en: 'Plays any film you own and brings the subtitles.',
+      ar: 'تشغّل أي فيلم لديك وتحضر له الترجمة.',
+    },
+    accent: '#FB7185',
+  },
+  {
+    id: 'rafe',
+    chapter: 4,
+    store: store('6821346711'),
+    name: { en: "Rafe: Women's Calorie Tracker", ar: 'Rafe: تغذيتكِ بلطف' },
+    subtitle: { en: 'Cycle & Pregnancy Food Diary', ar: 'سعرات تتناغم مع دورتكِ' },
+    word: { en: 'Rafe', ar: 'Rafe' },
+    body: {
+      en: 'A food diary that changes with your season: cycle, pregnancy, nursing or everyday life. Describe a meal in plain words and get a gentle number, never a red alarm.',
+      ar: 'يوميات طعام تتغيّر مع موسمكِ: الدورة، والحمل، والرضاعة، والأيام العادية. صِفي وجبتكِ بكلماتكِ واحصلي على رقم لطيف، لا إنذار أحمر.',
+    },
+    highlights: [
+      { text: { en: 'Gentle notes for each cycle phase', ar: 'ملاحظات لطيفة لكل مرحلة من الدورة' } },
+      { text: { en: 'Pregnancy: never a weight-loss goal', ar: 'في الحمل: لا هدف لخسارة الوزن أبدًا' } },
+      { text: { en: 'Nursing: no deficit for the first 8 weeks', ar: 'في الرضاعة: لا عجز في أول 8 أسابيع' } },
+      { text: { en: 'No streaks to break, no guilt', ar: 'لا سلاسل تنكسر، ولا شعور بالذنب' } },
+    ],
+    devices: { en: 'iPhone with iOS 26 or later', ar: 'آيفون بنظام iOS 26 أو أحدث' },
+    essence: {
+      en: 'A gentle food and calorie diary, built for women.',
+      ar: 'يوميات لطيفة للطعام والسعرات، صُمّمت للنساء.',
+    },
+    accent: '#F0937A',
+  },
+  {
+    id: 'babymeter',
+    chapter: 5,
+    store: store('6804593309'),
+    name: { en: 'BabyMeter: Baby Tracker & Book', ar: 'BabyMeter: متابعة نمو الطفل' },
+    subtitle: { en: 'Milestones, Teething & Firsts', ar: 'مراحل النمو، التسنين، الذكريات' },
+    word: { en: 'BabyMeter', ar: 'BabyMeter' },
+    body: {
+      en: '“Is this normal?” Calm answers for the age your baby is today, written by a pediatrician, beside a keepsake book that holds every first worth remembering.',
+      ar: '«هل هذا طبيعي؟» إجابات هادئة لعمر طفلك اليوم، يكتبها طبيب أطفال، ومعها كتاب ذكريات يحفظ كل «أول مرة» تستحق أن تبقى.',
+    },
+    highlights: [
+      { text: { en: 'CDC milestones from 2 months to 3 years', ar: 'مراحل النمو وفق CDC من شهرين إلى 3 سنوات' } },
+      { text: { en: 'A teething chart, tooth by tooth', ar: 'مخطط للتسنين، سنًّا بعد سن' } },
+      { text: { en: 'Growth on WHO curves', ar: 'النمو على منحنيات منظمة الصحة العالمية' } },
+      { text: { en: 'Firsts that become a printed poster', ar: 'أوائل طفلك في ملصق جاهز للطباعة' } },
+    ],
+    devices: { en: 'iPhone and iPad with iOS 18 or later', ar: 'آيفون وآيباد بنظام iOS 18 أو أحدث' },
+    essence: {
+      en: 'Milestones, teeth and first moments in one calm book.',
+      ar: 'مراحل النمو والأسنان واللحظات الأولى في كتاب هادئ.',
+    },
+    accent: '#A5ACFB',
+  },
+]
+
+export const appById = (id: string) => APPS.find((a) => a.id === id)

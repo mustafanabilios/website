@@ -1,0 +1,72 @@
+import type { Text } from './apps'
+
+export const SITE = 'https://mustafanabil.app'
+export const EMAIL = 'mustafanabil@outlook.com'
+export const COPYRIGHT = '© 2026 MustafaNabil'
+
+/** Put the full profile address in `url` and the handle becomes a link everywhere. */
+export const SOCIAL: { handle: string; url: string | null } = { handle: '@mustafanabilapps', url: null }
+
+export const UI = {
+  mark: { en: 'Mustafa Nabil', ar: 'مصطفى نبيل' },
+  skip: { en: 'Skip to the apps', ar: 'تجاوز إلى التطبيقات' },
+  index: { en: 'Index', ar: 'الفهرس' },
+  close: { en: 'Close', ar: 'إغلاق' },
+  chapters: { en: 'Chapters', ar: 'الفصول' },
+  overture: { en: 'Overture', ar: 'البداية' },
+  finale: { en: 'Studio index', ar: 'فهرس الاستوديو' },
+  appStore: { en: 'App Store', ar: 'App Store' },
+  openStore: { en: 'on the App Store', ar: 'على App Store' },
+  privacy: { en: 'Privacy', ar: 'الخصوصية' },
+  support: { en: 'Support', ar: 'الدعم' },
+  home: { en: 'Back to the studio', ar: 'العودة إلى الاستوديو' },
+  backTo: { en: 'See the chapter', ar: 'شاهد الفصل' },
+  updated: { en: 'Last updated', ar: 'آخر تحديث' },
+  write: { en: 'Write to', ar: 'راسل' },
+} satisfies Record<string, Text>
+
+export const HERO = {
+  lines: {
+    en: ['Five apps.', 'One obsession.'],
+    ar: ['خمسة تطبيقات.', 'شغف واحد بالتفاصيل.'],
+  },
+  body: {
+    en: 'Built solo by physician & iOS craftsman Mustafa Nabil — focused tools that respect your time, privacy, and device.',
+    ar: 'يبنيها وحده الطبيب وصانع تطبيقات iOS مصطفى نبيل: أدوات مركّزة تحترم وقتك وخصوصيتك وجهازك.',
+  },
+  cta: { en: 'Explore the suite', ar: 'استكشف التطبيقات' },
+}
+
+export const FINALE = {
+  title: { en: 'Studio index', ar: 'فهرس الاستوديو' },
+  makerName: { en: 'Mustafa Nabil', ar: 'مصطفى نبيل' },
+  makerRole: { en: 'Physician & Indie iOS Developer', ar: 'طبيب ومطوّر iOS مستقل' },
+  makerNote: {
+    en: 'Every app here is designed, written and supported by one person. When you write, he is the one who answers.',
+    ar: 'كل تطبيق هنا يصمّمه ويكتبه ويدعمه شخص واحد. وعندما تراسلنا، فهو من يجيب.',
+  },
+}
+
+export const META = {
+  home: {
+    title: { en: 'Mustafa Nabil: five iOS apps, one obsession', ar: 'مصطفى نبيل: خمسة تطبيقات iOS وشغف واحد' },
+    description: {
+      en: 'The studio of Mustafa Nabil, physician and solo iOS developer. Tanzeel, Barq, Merula, Rafe and BabyMeter: focused iPhone apps that respect your time, privacy and device.',
+      ar: 'استوديو مصطفى نبيل، طبيب ومطوّر iOS مستقل. Tanzeel وبرق وميرولا وRafe وBabyMeter: تطبيقات آيفون مركّزة تحترم وقتك وخصوصيتك وجهازك.',
+    },
+  },
+  privacy: {
+    title: { en: 'Privacy | Mustafa Nabil', ar: 'الخصوصية | مصطفى نبيل' },
+    description: {
+      en: 'How each app by Mustafa Nabil, and this website, treats your data.',
+      ar: 'كيف يتعامل كل تطبيق من تطبيقات مصطفى نبيل، وهذا الموقع، مع بياناتك.',
+    },
+  },
+  support: {
+    title: { en: 'Support | Mustafa Nabil', ar: 'الدعم | مصطفى نبيل' },
+    description: {
+      en: 'Help with Tanzeel, Barq, Merula, Rafe and BabyMeter, and a direct address to the person who makes them.',
+      ar: 'مساعدة في Tanzeel وبرق وميرولا وRafe وBabyMeter، وعنوان مباشر لمن يصنعها.',
+    },
+  },
+}

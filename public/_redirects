@@ -1,0 +1,7 @@
+# Every page is a real file and 404.html handles the rest, so no catch-all rule is needed.
+# "/* /index.html 200" is left out on purpose: Cloudflare reads it as an endless loop, ignores it on Pages
+# and refuses the whole deploy on Workers.
+/en            /            301
+/en/*          /:splat      301
+/baby-meter    /babymeter   301
+/ar/baby-meter /ar/babymeter 301

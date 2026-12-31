@@ -1,2 +1,49 @@
-# website
-mustafanabil.app — Unified indie iOS app studio website
+# mustafanabil.app
+
+The studio site for five iOS apps by Mustafa Nabil: Tanzeel, Barq, Merula, Rafe and BabyMeter. English and Arabic, one scroll, seven 3D chapters drawn entirely in code.
+
+```
+npm install
+npm run dev      # work on it
+npm run build    # type check, build, write all 37 pages into dist, then audit them
+```
+
+## Put it online
+
+**Cloudflare Pages:** Workers & Pages > Create > Pages > Connect to Git > this repository. Build command `npm run build`, output directory `dist`. Then Custom domains > `mustafanabil.app`.
+
+**GitHub Pages:** Settings > Pages > Source > GitHub Actions, then Actions > Site > Run workflow.
+
+## Addresses for App Store Connect
+
+| | Marketing | Support | Privacy |
+| --- | --- | --- | --- |
+| Tanzeel | `/tanzeel` | `/tanzeel/support` | `/tanzeel/privacy` |
+| Barq | `/barq` | `/barq/support` | `/barq/privacy` |
+| Merula | `/merula` | `/merula/support` | `/merula/privacy` |
+| Rafe | `/rafe` | `/rafe/support` | `/rafe/privacy` |
+| BabyMeter | `/babymeter` | `/babymeter/support` | `/babymeter/privacy` |
+
+Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five apps and the site itself.
+
+## Where things are
+
+| File | What |
+| --- | --- |
+| `src/content/apps.ts` | Names, links, copy and highlights of each app, in both languages |
+| `src/content/docs.ts` | Privacy and support texts |
+| `src/content/site.ts` | Hero, studio index, email, social handle |
+| `src/content/palette.ts` | The light and colours of each chapter |
+| `src/gl/` | The 3D: one file per sculpture, plus dust, backdrop, glass, light and bloom |
+| `src/story.ts` | Scroll to chapter position, headline fitting, page tint |
+| `scripts/audit.mjs` | The rules below. The build fails if one is broken |
+
+## Rules the build enforces
+
+- The words App Review refused for Tanzeel, in English and Arabic, appear nowhere on the site. Neither does the name of Apple's own transfer feature.
+- Each App Store link is one of the five known IDs, on the right app.
+- No dead internal links, and nothing loads from another host.
+
+## Performance
+
+Sharpness is capped at 2x and steps down by itself on a phone that falls behind. Phones get fewer particles. With Reduce Motion on, chapters cut instead of morphing and nothing drifts. Without WebGL the page still works, over a plain glow.
