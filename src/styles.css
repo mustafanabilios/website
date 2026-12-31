@@ -34,6 +34,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #app { position: relative; }
 html.no-gl .gl { display: none; }
 html.no-gl body { background: radial-gradient(60vmax 50vmax at 70% 40%, color-mix(in srgb, var(--accent) 26%, transparent), transparent) fixed, var(--bg); }
+.sig { display: none; position: absolute; top: 24svh; inset-inline-end: 6vw; width: 38vw; height: auto; }
+html.no-gl .sig { display: block; }
 html.paper .gl, html.paper .scrim { display: none; }
 
 .curtain { position: fixed; inset: 0; z-index: 50; background: #050608; display: none; place-items: center; pointer-events: none; }
@@ -78,7 +80,7 @@ html.js.ready .curtain i { opacity: 0; transition: opacity .2s; }
 .js .ch:not(.end) { height: 240svh; margin-bottom: -70svh; }
 .js .ch:nth-last-of-type(2) { margin-bottom: -40svh; }
 .copy { width: min(43vw, 640px, 88svh); margin-inline-start: var(--pad); padding-top: 3svh; }
-.copy.hero { width: min(54vw, 940px, 112svh); }
+.copy.hero { width: min(50vw, 900px, 108svh); }
 .ch.on .copy { pointer-events: auto; }
 
 .word { font: 800 calc(var(--fs, 90) * 1px)/.86 var(--display); text-transform: uppercase; color: var(--ink); }
@@ -118,11 +120,17 @@ html:not(.js) .word { --fs: 58; }
   .orb:hover::before { transform: scale(1.12); }
   .orb:hover::after { transform: scale(1); }
   .orb:hover { color: #08080a; }
+  .orb:hover { z-index: 1; }
   .orb:hover .arrow { transform: translateX(5px); }
+  .orb:hover .phone { transform: translateY(2px); }
 }
 .orb:focus-visible { border-radius: 50%; }
 .orb:active::after { transform: scale(1); }
 .orb:active { color: #08080a; }
+.act.two { gap: 0; }
+.two .orb + .orb { margin-inline-start: -7px; }
+.two .official { margin-inline-start: 22px; }
+.phone { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--out); }
 .official { display: grid; gap: 1px; font-size: 14.5px; line-height: 1.5; }
 .official b { font-weight: 650; }
 .official span, .official small { color: var(--soft); }
@@ -212,7 +220,10 @@ html:not(.js) .word { --fs: 58; }
   .menu span { position: absolute; clip-path: inset(50%); }
   .menu { min-width: 44px; justify-content: flex-end; }
   .tools { gap: 10px; }
+  .sig { top: 13svh; inset-inline: 6vw; width: 88vw; }
   .pin { align-items: flex-end; }
+  /* when the browser's bars fold away, the words follow the edge down */
+  .copy { translate: 0 var(--drop, 0px); transition: translate .45s var(--out); }
   .copy, .copy.hero { width: auto; flex: 1; min-width: 0; margin-inline: var(--pad) calc(var(--pad) + 12px); padding: 0 0 calc(clamp(14px, 2.6svh, 30px) + env(safe-area-inset-bottom)); max-width: 620px; }
   .lede { margin-top: clamp(8px, 1.5svh, 16px); font-size: clamp(15px, 3.95vw, 18px); line-height: 1.5; }
   [lang=ar] .lede { line-height: 1.65; }
@@ -226,6 +237,9 @@ html:not(.js) .word { --fs: 58; }
   .official { font-size: 13.5px; line-height: 1.45; }
   .official small { font-size: 12.5px; }
   .hero .orb { width: 118px; height: 118px; }
+  .two .orb { width: 92px; height: 92px; }
+  .two .official { margin-inline-start: 14px; }
+  .phone { width: 22px; height: 22px; }
   .rail { inset-inline-end: 0; }
   .rail .n, .rail .t { display: none; }
   .rail li a { height: 30px; width: 26px; padding: 0; }

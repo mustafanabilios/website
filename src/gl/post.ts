@@ -15,6 +15,8 @@ export class Post {
   private up: ShaderMaterial
   private final: ShaderMaterial
   streak = 0
+  /** How far light spills. White ink needs less of it than gold and glass. */
+  spill = 0.42
   fade = 1
 
   constructor(private r: WebGLRenderer) {
@@ -53,16 +55,16 @@ export class Post {
     })
     this.final = new ShaderMaterial({
       ...base,
-      uniforms: { uT: { value: null }, uBloom: { value: null }, uWide: { value: null }, uStreak: { value: 0 }, uTint: U.uB, uTime: U.uTime, uRes: U.uRes, uFade: { value: 1 }, uBg: U.uBg },
+      uniforms: { uT: { value: null }, uBloom: { value: null }, uWide: { value: null }, uStreak: { value: 0 }, uSpill: { value: 0.42 }, uTint: U.uB, uTime: U.uTime, uRes: U.uRes, uFade: { value: 1 }, uBg: U.uBg },
       fragmentShader: /* glsl */ `
-        varying vec2 vUv; uniform sampler2D uT,uBloom,uWide; uniform float uStreak,uTime,uFade; uniform vec2 uRes; uniform vec3 uTint,uBg;
+        varying vec2 vUv; uniform sampler2D uT,uBloom,uWide; uniform float uStreak,uTime,uFade,uSpill; uniform vec2 uRes; uniform vec3 uTint,uBg;
         float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
         vec3 enc(vec3 c){ return mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); }
         void main(){
           vec2 e=(vUv-.5); float r2=dot(e,e);
           vec2 ca=e*r2*.0055;
           vec3 c=vec3(texture2D(uT,vUv-ca).r,texture2D(uT,vUv).g,texture2D(uT,vUv+ca).b);
-          c+=texture2D(uBloom,vUv).rgb*.42;
+          c+=texture2D(uBloom,vUv).rgb*uSpill;
           if(uStreak>.001){
             vec3 s=vec3(0.); float w=0.;
             for(int i=-14;i<=14;i++){ float x=float(i)/14.; float k=exp(-abs(x)*3.2); s+=texture2D(uWide,vUv+vec2(x*.42,0.)).rgb*k; w+=k; }
@@ -124,6 +126,7 @@ export class Post {
     this.final.uniforms.uT!.value = this.main.texture
     this.final.uniforms.uBloom!.value = this.chain[0]!.texture
     this.final.uniforms.uStreak!.value = this.streak
+    this.final.uniforms.uSpill!.value = this.spill
     this.final.uniforms.uFade!.value = this.fade
     this.pass(this.final, null)
     this.r.autoClear = auto

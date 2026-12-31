@@ -23,6 +23,8 @@ export interface App {
   body: Text
   highlights: Highlight[]
   devices: Text
+  /** Site path of the Android build, if there is one. public/_redirects sends it to the newest release on GitHub. */
+  android?: string
   /** One line for the studio index. */
   essence: Text
   accent: string
@@ -73,7 +75,8 @@ export const APPS: App[] = [
       { text: { en: 'Original quality, zero compression', ar: 'الجودة الأصلية بلا أي ضغط' } },
       { text: { en: 'No cloud, no internet, no account', ar: 'بلا سحابة ولا إنترنت ولا حساب' } },
     ],
-    devices: { en: 'iPhone, with a companion app for Android', ar: 'آيفون، ومعه تطبيق مرافق للأندرويد' },
+    devices: { en: 'iPhone, and Android 10 or later', ar: 'آيفون، وأندرويد 10 أو أحدث' },
+    android: 'barq/android',
     essence: {
       en: 'Sends photos and videos straight to the phone beside you.',
       ar: 'يرسل الصور والفيديو مباشرة إلى الهاتف الذي بجانبك.',

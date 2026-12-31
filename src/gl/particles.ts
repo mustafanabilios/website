@@ -13,14 +13,15 @@ vec3 growth(float k,float u){ // five percentile curves, wound upward around one
 }`
 
 const SHAPES = /* glsl */ `
-uniform float uTime,uT,uView,uAspect,uFloor; uniform float uLocal[7]; uniform mat3 uRot[7]; uniform vec3 uNode;
+uniform float uTime,uT,uView,uAspect,uFloor,uName; uniform float uLocal[7]; uniform mat3 uRot[7]; uniform vec3 uNode;
 ${COMMON}${GROWTH_GLSL}
 vec3 bez(vec3 a,vec3 b,vec3 c,float u){ return mix(mix(a,b,u),mix(b,c,u),u); }
 vec3 arcMid(float k){ float q=k/7.*TAU+.6; return vec3(-.35*sin(q),1.25*cos(q)*(1.+.2*sin(k*3.)),1.25*sin(q)); }
 // xyz: position, w: strength. m picks the colour: 0 accent, 1 second, 2 pale.
 vec4 shape(int i,vec4 r,vec3 home,out float m){
   float t=uTime; m=r.z; vec3 p=vec3(0.); float s=1.;
-  if(i==0){ p=home; s=.55; m=r.z*1.4; }
+  if(i==0){ // gold dust hanging about the name
+    float far=pow(r.w,7.); p=home*uName+flow(home*1.7+r.xyz*5.,t*.22)*(.03+far*.75); s=.10+.34*far+.10*r.x; m=r.z*1.5; }
   else if(i==1){ // files on their way into the folder
     if(r.w<.78){
       float k=floor(r.x*3.); float u=fract(r.y+t*(.050+.014*k));
@@ -94,6 +95,7 @@ export class Particles implements Sculpture {
       uView: { value: 5.6 },
       uAspect: { value: 1.6 },
       uFloor: { value: -0.27 },
+      uName: { value: 1 },
       uShow: { value: 0 },
       uCa: { value: col('a') },
       uCb: { value: col('b') },
@@ -140,7 +142,7 @@ export class Particles implements Sculpture {
     for (let i = 0; i < n; i++) {
       const j = Math.floor(Math.random() * (home.length / 3)) * 3
       const v = new Vector3(home[j], home[j + 1], home[j + 2])
-      pts.push(v.multiply(new Vector3(1.9, 1.02, 1.9)).add(new Vector3().randomDirection().multiplyScalar(0.35 + Math.random() * 0.75)))
+      pts.push(v.multiply(new Vector3(0.95, 1.5, 1)).add(new Vector3().randomDirection().multiplyScalar(0.35 + Math.random() * 1.1)))
     }
     const pos: number[] = [], seed: number[] = []
     const seen = new Set<string>()

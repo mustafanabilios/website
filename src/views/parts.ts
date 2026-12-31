@@ -6,6 +6,9 @@ export const esc = (s: string) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/</g,
 
 export const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>'
 
+/** A phone taking something in: the Android build. */
+export const phone = '<svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v7.4M8.9 11.5l3.1 3.1 3.1-3.1M10.4 18.4h3.2"/></svg>'
+
 /** The other language's version of the same place. */
 export const other = (r: Route): Route => ({ ...r, lang: r.lang === 'en' ? 'ar' : 'en' })
 

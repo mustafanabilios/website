@@ -1,7 +1,7 @@
 import { APPS, type App, type Lang } from '../content/apps'
 import { COPYRIGHT, EMAIL, FINALE, HERO, SOCIAL, UI } from '../content/site'
 import { asset, href, type Route } from '../route'
-import { arrow, esc, header } from './parts'
+import { arrow, esc, header, phone } from './parts'
 
 /** A word set across the full measure. `data-fit` lines get their size from story.ts. */
 const word = (a: App, l: Lang) => {
@@ -22,8 +22,8 @@ function chapter(a: App, l: Lang): string {
     <ul class="points" data-in>${a.highlights
       .map((h) => `<li>${h.figure ? `<strong dir="ltr">${h.figure}</strong> ` : ''}<span>${h.text[l]}</span></li>`)
       .join('')}</ul>
-    <div class="act" data-in>
-      ${orb(a.store, UI.appStore[l], `${a.name[l]}, ${UI.openStore[l]}`, 'rel="noopener"')}
+    <div class="act${a.android ? ' two' : ''}" data-in>
+      ${orb(a.store, UI.appStore[l], `${a.name[l]}, ${UI.openStore[l]}`, 'rel="noopener"')}${a.android ? `<a class="orb" href="${asset(a.android)}" data-magnetic aria-label="${UI.getAndroid[l]}"><span class="orb-in"><b>${UI.android[l]}</b>${phone}</span></a>` : ''}
       <p class="official"><b>${esc(a.name[l])}</b><span>${esc(a.subtitle[l])}</span><small>${a.devices[l]}</small></p>
     </div>
   </div></div>
@@ -69,6 +69,7 @@ ${header(r)}
     .join('')}</ol><i class="thumb"></i></nav>
 <main class="story">
 <section class="ch" id="studio" data-ch="0" aria-labelledby="hero-title">
+  <img class="sig" src="${asset('signature.svg')}" width="648" height="314" alt="" loading="lazy">
   <div class="pin"><div class="copy hero">
     <h1 class="word lines${l === 'ar' ? ' ar' : ''}" id="hero-title">${HERO.lines[l].map((t) => `<span class="mask" data-fit><span class="rise"><span class="fit">${t}</span></span></span>`).join(' ')}</h1>
     <p class="lede" data-in>${esc(HERO.body[l])}</p>

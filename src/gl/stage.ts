@@ -3,11 +3,11 @@ import { Backdrop } from './backdrop'
 import { BloomSphere } from './bloom-sphere'
 import { Growth } from './growth'
 import { Lens } from './lens'
-import { Monolith, monolithRods } from './monolith'
 import { Nodes } from './nodes'
 import { LINEAR } from './palette'
 import { Particles } from './particles'
 import { Post } from './post'
+import { Signature, signatureDust } from './signature'
 import { U, clamp01, lerp, smooth, type Frame, type Sculpture } from './shared'
 import { Vault } from './vault'
 
@@ -28,7 +28,7 @@ export class Stage {
   private dust: Particles
   private parts: Sculpture[]
   private lens = new Lens()
-  private mono: Monolith
+  private name = new Signature()
   private vault = new Vault()
   private nodes = new Nodes()
   private sphere = new BloomSphere()
@@ -63,9 +63,7 @@ export class Stage {
     const small = Math.min(innerWidth, innerHeight) < 700
     const count = small ? 11000 : (navigator.hardwareConcurrency ?? 4) >= 8 ? 26000 : 18000
 
-    const rods = monolithRods()
-    this.mono = new Monolith(rods)
-    this.dust = new Particles(sample(rods, count), count)
+    this.dust = new Particles(signatureDust(count), count)
     this.dust.uniforms.uDot.value = small ? 0.021 : 0.0165
     this.post = new Post(this.r)
 
@@ -77,10 +75,10 @@ export class Stage {
     this.nodes.group.traverse((c) => c.renderOrder === 3 && c.layers.set(1))
     asGlass(this.sphere.group.children[1]!)
 
-    this.rig.add(this.dust.points, this.dust.web, this.mono.group, this.vault.group, this.nodes.group, this.lens.group, this.lens.subs, this.sphere.group, this.sphere.orbit, this.growth.group)
+    this.rig.add(this.dust.points, this.dust.web, this.name.group, this.vault.group, this.nodes.group, this.lens.group, this.lens.subs, this.sphere.group, this.sphere.orbit, this.growth.group)
     this.scene.add(this.back.mesh, this.rig)
     this.cam.position.z = Z
-    this.parts = [this.back, this.dust, this.mono, this.vault, this.nodes, this.lens, this.sphere, this.growth]
+    this.parts = [this.back, this.dust, this.name, this.vault, this.nodes, this.lens, this.sphere, this.growth]
     this.resize(true)
   }
 
@@ -176,6 +174,7 @@ export class Stage {
     U.uTime.value = this.time
     U.uTilt.value.set(this.lean.x, this.lean.y)
     this.parts.forEach((p) => p.update(f))
+    this.post.spill = lerp(0.2, 0.42, smooth(0.05, 0.6, t))
     this.post.streak = smooth(2.75, 3, t) * (1 - smooth(3.05, 3.4, t)) * clamp01(s.local[3]! * 2.2)
 
     const glassy = this.vault.group.visible || this.nodes.group.visible || this.lens.group.visible || this.sphere.group.visible
@@ -210,7 +209,7 @@ export class Stage {
     const wide = this.cam.aspect > 1.02
     const end = smooth(5.1, 5.9, t)
     const first = 1 - smooth(0.2, 0.9, t)
-    const sx = wide ? lerp(0.385 + first * 0.055, 0, end) * this.side : 0
+    const sx = wide ? lerp(0.385 + first * 0.095, 0, end) * this.side : 0
     const sy = wide ? 0.02 * (1 - end) : lerp(1 - (0.58 * (this.sight || this.h)) / this.h, 0, end)
     this.cam.position.set(this.lean.x * 0.28, this.lean.y * 0.18, Z)
     this.cam.lookAt(0, 0, 0)
@@ -223,6 +222,11 @@ export class Stage {
       ? clamp01((VIEW * this.cam.aspect * 0.56) / 4.15)
       : Math.min((VIEW * this.cam.aspect * 0.93) / 4.15, (0.43 * VIEW * (this.sight || this.h)) / this.h / 3.6)
     this.rig.scale.setScalar(fit)
+    // the signature is wide and low: beside the headline it steps back a little, on a phone it takes the full width
+    const room = wide ? Math.min(0.88, this.cam.aspect * 0.54) : (VIEW * this.cam.aspect * 0.9) / 4.02 / fit
+    const size = Math.min(room, 1.25)
+    this.name.group.scale.setScalar(size)
+    this.dust.uniforms.uName.value = size
 
     // the last chapter is laid out on the screen, not around the sculpture
     const floor = this.horizon
@@ -236,7 +240,7 @@ export class Stage {
     const T = this.time, m = this.side, l = (i: number) => local[i] ?? 0
     const lx = this.lean.x * 0.22, ly = -this.lean.y * 0.14
     const turn: [number, number, number][] = [
-      [0.1 + ly, 0.52 + T * 0.13 + l(0) * 0.9 + lx, 0],
+      [0.03 + ly * 1.3 - l(0) * 0.1, (Math.sin(T * 0.32) * 0.2 - l(0) * 0.35) * m + lx * 1.5, 0],
       [0.2 + ly, (-0.62 + l(1) * 0.42 + Math.sin(T * 0.3) * 0.07) * m + lx, 0],
       [0.06 + ly, (0.22 + Math.sin(T * 0.22) * 0.16) * m + lx, 0],
       [0.09 + ly, (-0.74 + l(3) * 0.26 + Math.sin(T * 0.26) * 0.05) * m + lx, 0],
@@ -244,7 +248,7 @@ export class Stage {
       [0.12 + ly, T * 0.06 + l(5) * 1.3 + lx, 0],
       [0, 0, 0],
     ]
-    const g = [this.mono.group, this.vault.group, this.nodes.group, this.lens.group, this.sphere.group, this.growth.group]
+    const g = [this.name.group, this.vault.group, this.nodes.group, this.lens.group, this.sphere.group, this.growth.group]
     turn.forEach((q, i) => {
       this.e.set(q[0], q[1], q[2])
       if (g[i]) g[i]!.rotation.copy(this.e)
@@ -256,22 +260,4 @@ export class Stage {
     })
   }
   private probe = new Group()
-}
-
-/** Scatter dust along the monolith's rods, longer rods first in line. */
-function sample(rods: { a: { x: number; y: number; z: number }; b: { x: number; y: number; z: number } }[], n: number): Float32Array {
-  const len = rods.map((r) => Math.hypot(r.a.x - r.b.x, r.a.y - r.b.y, r.a.z - r.b.z))
-  const sum: number[] = []
-  len.reduce((s, l, i) => (sum[i] = s + l), 0)
-  const total = sum[sum.length - 1]!
-  const out = new Float32Array(n * 3)
-  for (let i = 0; i < n; i++) {
-    const x = Math.random() * total
-    let lo = 0, hi = sum.length - 1
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (sum[mid]! < x) lo = mid + 1; else hi = mid }
-    const r = rods[lo]!, k = Math.random()
-    const j = () => (Math.random() - 0.5) * 0.02
-    out.set([lerp(r.a.x, r.b.x, k) + j(), lerp(r.a.y, r.b.y, k) + j(), lerp(r.a.z, r.b.z, k) + j()], i * 3)
-  }
-  return out
 }

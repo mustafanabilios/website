@@ -30,6 +30,10 @@ When `mustafanabil.app` is registered: add it in Cloudflare under the project's 
 
 Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five apps and the site itself.
 
+## Barq for Android
+
+`/barq/android` sends people straight to `barq.apk` in the newest release of the Barq repository. Nothing to update here when a new version comes out. The rule is in `public/_redirects`, so it works on Cloudflare only.
+
 ## Where things are
 
 | File | What |
@@ -37,6 +41,7 @@ Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five
 | `src/content/apps.ts` | Names, links, copy and highlights of each app, in both languages |
 | `src/content/docs.ts` | Privacy and support texts |
 | `src/content/site.ts` | Hero, studio index, email, social handle |
+| `src/content/signature.ts` | His signature as pen strokes, in writing order. `public/signature.svg` is the same drawing as a file |
 | `src/content/palette.ts` | The light and colours of each chapter |
 | `src/gl/` | The 3D: one file per sculpture, plus dust, backdrop, glass, light and bloom |
 | `src/story.ts` | Scroll to chapter position, headline fitting, page tint |

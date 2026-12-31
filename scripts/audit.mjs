@@ -30,6 +30,7 @@ for (const lang of ['', 'ar/'])
   }
 
 // 3. Every internal link leads somewhere, and nothing loads from another host.
+const sent = new Set((existsSync(join(dist, '_redirects')) ? readFileSync(join(dist, '_redirects'), 'utf8') : '').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(/\s+/)[0]))
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '')
 for (const p of pages) {
   const html = readFileSync(p, 'utf8')
@@ -38,6 +39,7 @@ for (const p of pages) {
     if (/^https?:/.test(url)) { if (tag === 'img' || tag === 'script') fail.push(`${p}: loads ${url}`); continue }
     const path = url.slice(base.length).split(/[?#]/)[0]
     const file = path === '/' || path === '' ? 'index.html' : path.slice(1)
+    if (sent.has(path)) continue
     if (!existsSync(join(dist, file)) && !existsSync(join(dist, `${file}.html`))) fail.push(`${p}: dead link ${url}`)
   }
 }

@@ -20,6 +20,8 @@ export const UI = {
   overture: { en: 'Overture', ar: 'البداية' },
   finale: { en: 'Studio index', ar: 'فهرس الاستوديو' },
   appStore: { en: 'App Store', ar: 'App Store' },
+  android: { en: 'Android', ar: 'أندرويد' },
+  getAndroid: { en: 'Get the newest Barq for Android', ar: 'احصل على أحدث نسخة من برق للأندرويد' },
   openStore: { en: 'on the App Store', ar: 'على App Store' },
   privacy: { en: 'Privacy', ar: 'الخصوصية' },
   support: { en: 'Support', ar: 'الدعم' },

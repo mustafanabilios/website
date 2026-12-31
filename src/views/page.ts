@@ -66,7 +66,6 @@ export function head(r: Route): string {
     `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
     `<meta property="og:locale" content="${r.lang === 'ar' ? 'ar_AR' : 'en_US'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    ...(r.kind === 'doc' && r.app ? [`<meta name="apple-itunes-app" content="app-id=${appById(r.app)!.store.match(/\d+$/)![0]}">`] : []),
     ...(ld ? [`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`] : []),
   ].join('\n    ')
 }

@@ -8,7 +8,8 @@ import type { AppId, Lang } from './apps'
 export interface Section { h: string; p?: string[]; li?: string[] }
 export interface Doc { updated?: string; intro: string; sections: Section[] }
 
-const a = (href: string, label: string) => `<a href="${href}" rel="noopener">${label}</a>`
+/** A link that starts with / is a page of this site. */
+const a = (href: string, label: string) => `<a href="${href.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') + href : href}" rel="noopener">${label}</a>`
 
 export const PRIVACY: Record<AppId | 'site', Record<Lang, Doc>> = {
   tanzeel: {
@@ -202,7 +203,7 @@ export const SUPPORT: Record<AppId, Record<Lang, Doc>> = {
         { h: 'The transfer is slow', li: ['Between two iPhones: swipe down from the top corner and tap the blue Wi-Fi button. The iPhone leaves the network, but Wi-Fi stays on.', 'With an Android: disconnect the Android from its Wi-Fi network and leave Wi-Fi on.'] },
         { h: 'Moving all your photos to a new phone', li: ['From an iPhone: tap Send, then All my photos, and choose the other phone. From an Android: connect it to the iPhone first, then tap All my photos.', 'Barq must be version 1.3 or later on both phones.', 'Allow Barq to see all photos, plug in both phones and keep Barq open. If it stops, start again: only what is missing goes.', 'Photos that are only in iCloud stay behind the first time. Barq tells you how many, and can fetch them if you ask. Hidden photos are not moved.'] },
         { h: 'Where are my files?', p: ['Photos and videos go to your Photos app. Everything else is in the Files app, in the Barq folder.'] },
-        { h: 'The Android doesn’t have Barq', p: [`Put both phones on the same Wi-Fi. In Barq, tap the Android button, then Use the browser. Or ${a('https://mustafanabilios.github.io/Barq/android.html', 'get Barq for Android')}.`] },
+        { h: 'The Android doesn’t have Barq', p: [`${a('/barq/android', 'Get the newest Barq for Android')} on that phone, open barq.apk and tap Install. If Android asks, allow your browser to install apps. It needs Android 10 or later.`, 'Or go without it: put both phones on the same Wi-Fi, tap the Android button in Barq, then Use the browser.'] },
       ],
     },
     ar: {
@@ -212,7 +213,7 @@ export const SUPPORT: Record<AppId, Record<Lang, Doc>> = {
         { h: 'النقل بطيء', li: ['بين جهازي آيفون: اسحب من زاوية الشاشة العلوية إلى الأسفل واضغط زر الواي فاي الأزرق. يخرج الآيفون من الشبكة ويبقى الواي فاي مفعّلًا.', 'مع أندرويد: اقطع اتصال الأندرويد بشبكة الواي فاي، وأبقِ الواي فاي نفسه مفعّلًا.'] },
         { h: 'نقل كل صورك إلى هاتف جديد', li: ['من الآيفون: اضغط «إرسال» ثم «كل صوري» واختر الهاتف الآخر. ومن الأندرويد: اربطه بالآيفون أولًا ثم اضغط «كل صوري».', 'يجب أن يكون برق بالإصدار 1.3 أو أحدث على الهاتفين.', 'اسمح لبرق برؤية كل الصور، وضع الهاتفين على الشاحن وأبقِ برق مفتوحًا. وإن توقف فابدأ من جديد: ينتقل الناقص فقط.', 'الصور الموجودة في iCloud فقط تبقى في المرة الأولى. يخبرك برق بعددها ويحضرها إن طلبت. ولا تنتقل الصور المخفية.'] },
         { h: 'أين ملفاتي؟', p: ['الصور والفيديو في تطبيق الصور. وباقي الملفات في تطبيق «الملفات» داخل مجلد برق.'] },
-        { h: 'الأندرويد ليس عليه برق', p: [`ضع الهاتفين على شبكة الواي فاي نفسها. في برق اضغط زر الأندرويد، ثم «استخدم المتصفح». أو ${a('https://mustafanabilios.github.io/Barq/android.html', 'ثبّت برق على الأندرويد')}.`] },
+        { h: 'الأندرويد ليس عليه برق', p: [`${a('/barq/android', 'احصل على أحدث نسخة من برق للأندرويد')} على ذلك الهاتف، ثم افتح barq.apk واضغط «تثبيت». وإن سألك أندرويد، فاسمح للمتصفح بتثبيت التطبيقات. يحتاج إلى أندرويد 10 أو أحدث.`, 'أو من دون تثبيت: ضع الهاتفين على شبكة الواي فاي نفسها، واضغط زر الأندرويد في برق، ثم «استخدم المتصفح».'] },
       ],
     },
   },

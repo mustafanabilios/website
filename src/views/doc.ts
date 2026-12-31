@@ -60,7 +60,8 @@ export function doc(r: Route): string {
   <article>${sections(d)}
     <section class="ask"><h2>${COPY[kind === 'privacy' ? 'question' : 'stuck'][l]}</h2><p>${mail()}</p>${kind === 'support' ? `<p>${COPY.helpful[l]}</p>` : ''}</section>
   </article>
-  <p class="links"><a class="back" href="${app.store}" rel="noopener">${esc(app.name[l])}${arrow}</a>
+  <p class="links"><a class="back" href="${app.store}" rel="noopener">${esc(app.name[l])}${arrow}</a>${app.android ? `
+  <a class="back" href="${asset(app.android)}">${UI.getAndroid[l]}${arrow}</a>` : ''}
   <a class="back" href="${href({ kind: 'doc', lang: l, app: app.id, doc: alt })}" data-nav>${UI[alt][l]}${arrow}</a>
   <a class="back" href="${href({ kind: 'home', lang: l, app: app.id })}" data-nav>${UI.backTo[l]}${arrow}</a></p>
   ${picker(l, kind, app.id)}

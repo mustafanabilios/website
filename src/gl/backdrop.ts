@@ -58,6 +58,6 @@ export class Backdrop implements Sculpture {
 
   update(f: Frame) {
     this.mat.uniforms.uEnd!.value = smooth(5.15, 5.95, f.t)
-    this.mat.uniforms.uGlow!.value = f.intro
+    this.mat.uniforms.uGlow!.value = f.intro * (0.5 + 0.5 * smooth(0.2, 0.8, f.t)) // the signature stands on near black
   }
 }

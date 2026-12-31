@@ -60,7 +60,7 @@ export class Story {
 
   attach(stage: Stage | null) {
     this.stage = stage
-    if (stage) stage.sight = this.vh
+    this.settle()
   }
 
   destroy() {
@@ -75,7 +75,15 @@ export class Story {
   private resize = () => {
     this.stage?.resize()
     const svh = this.measure()
+    this.settle()
     if (innerWidth !== this.width || Math.abs(svh - this.vh) > 2) this.build()
+  }
+
+  /** Phones hide their bars while you read. Hand most of that new room to the words and the sculpture. */
+  private settle() {
+    const extra = innerWidth < innerHeight ? Math.max(0, Math.min(180, innerHeight - this.vh)) * 0.62 : 0
+    this.root.style.setProperty('--drop', extra.toFixed(0) + 'px')
+    if (this.stage) this.stage.sight = this.vh + extra * 0.8
   }
 
   /** 100svh in pixels: the one height that does not move with the address bar. */
@@ -143,7 +151,7 @@ export class Story {
     })
     tl.set({}, {}, max)
     ScrollTrigger.create({ animation: tl, start: 0, end: () => `+=${max}`, scrub: true, trigger: document.body })
-    if (this.stage) this.stage.sight = vh
+    this.settle()
     this.lenis?.resize()
     ScrollTrigger.refresh()
     this.lastT = -1
