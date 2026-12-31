@@ -27,12 +27,13 @@ When `mustafanabil.app` is registered: add it in Cloudflare under the project's 
 | Merula | `/merula` | `/merula/support` | `/merula/privacy` |
 | Rafe | `/rafe` | `/rafe/support` | `/rafe/privacy` |
 | BabyMeter | `/babymeter` | `/babymeter/support` | `/babymeter/privacy` |
+| JustSummarize | none yet | `/justsummarize/support` | `/justsummarize/privacy` |
 
 Barq also has `/barq/computer` (the box for the iPhone's address) and `/barq/connect`.
 
 `/barq/connect` is the transfer page itself, for browsers that may save straight into a folder. It belongs to the app: don't edit `public/barq/connect.*` here. Change `web/page.html` in the Barq repository and run `python3 scripts/page.py site <this folder>` there. The iPhone answers this address only, so moving the site to another domain needs a Barq update first (`trustedOrigins` in `WebServer.swift`).
 
-Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five apps and the site itself.
+Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover every app and the site itself. JustSummarize has no chapter on the home page, only these two pages: it is in `PAPER_APPS` in `src/content/apps.ts`.
 
 ## Barq for Android
 
@@ -54,7 +55,7 @@ Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover all five
 ## Rules the build enforces
 
 - The words App Review refused for Tanzeel, in English and Arabic, appear nowhere on the site. Neither does the name of Apple's own transfer feature.
-- Each App Store link is one of the five known IDs, on the right app.
+- Each App Store link is one of the known IDs, on the right app.
 - No dead internal links, and nothing loads from another host.
 
 ## Performance
