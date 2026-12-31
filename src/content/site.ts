@@ -1,6 +1,10 @@
 import type { Text } from './apps'
 
-export const SITE = 'https://mustafanabil.app'
+/**
+ * Where the site lives now. Shared links, their pictures, the sitemap and search engines all use it.
+ * Once mustafanabil.app is registered and connected in Cloudflare, change it to 'https://mustafanabil.app'.
+ */
+export const SITE = 'https://mnapp.pages.dev'
 export const EMAIL = 'mustafanabilinvesting@gmail.com'
 export const COPYRIGHT = '© 2026 MustafaNabil'
 

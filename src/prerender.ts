@@ -33,4 +33,5 @@ write(
     (r) => `  <url><loc>${url(r)}</loc><xhtml:link rel="alternate" hreflang="${r.lang}" href="${url(r)}"/><xhtml:link rel="alternate" hreflang="${other(r).lang}" href="${url(other(r))}"/></url>`,
   ).join('\n')}\n</urlset>\n`,
 )
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 console.log(`${ALL_ROUTES.length + 1} pages written`)

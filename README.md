@@ -10,6 +10,10 @@ npm run build    # type check, build, write all 37 pages into dist, then audit t
 
 ## Put it online
 
+Live at https://mnapp.pages.dev. Every push to `main` goes there by itself.
+
+When `mustafanabil.app` is registered: add it in Cloudflare under the project's Custom domains, then set `SITE` in `src/content/site.ts` to it.
+
 **Cloudflare Pages:** Workers & Pages > Create > Pages > Connect to Git > this repository. Build command `npm run build`, output directory `dist`. Then Custom domains > `mustafanabil.app`.
 
 **GitHub Pages:** Settings > Pages > Source > GitHub Actions, then Actions > Site > Run workflow.
