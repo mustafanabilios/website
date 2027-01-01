@@ -33,6 +33,13 @@ export const UI = {
   write: { en: 'Write to', ar: 'راسل' },
 } satisfies Record<string, Text>
 
+/** Beside the Android button once it is pressed. `$` is the number of the copy. */
+export const APK = {
+  coming: { en: 'barq.apk is on its way', ar: 'barq.apk في طريقه إليك' },
+  copy: { en: 'Your Barq for Android is copy number $', ar: 'نسختك من برق للأندرويد رقم $' },
+  open: { en: 'Open barq.apk on the Android phone and tap Install', ar: 'افتح barq.apk على هاتف الأندرويد واضغط «تثبيت»' },
+} satisfies Record<string, Text>
+
 export const HERO = {
   lines: {
     en: ['Six apps.', 'One obsession.'],

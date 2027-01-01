@@ -39,6 +39,8 @@ Put `/ar` in front for the Arabic page. `/support` and `/privacy` cover every ap
 
 `/barq/android` sends people straight to `barq.apk` in the newest release of the Barq repository. Nothing to update here when a new version comes out. The rule is in `public/_redirects`, so it works on Cloudflare only.
 
+After a press, the lines beside the button say which copy it is. The number comes from GitHub, which counts every `barq.apk` it gives out: the sum over released versions, plus one. Pre-releases are left out. The code is `src/copies.ts`, and nothing is stored on this site.
+
 ## Where things are
 
 | File | What |

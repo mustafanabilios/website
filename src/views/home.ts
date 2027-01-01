@@ -24,8 +24,8 @@ function chapter(a: App, l: Lang): string {
       .map((h) => `<li>${h.figure ? `<strong dir="ltr">${h.figure}</strong> ` : ''}<span>${h.text[l]}</span></li>`)
       .join('')}</ul>
     <div class="act${a.computer ? ' three' : a.android ? ' two' : ''}" data-in>
-      ${orb(a.store, UI.appStore[l], `${a.name[l]}, ${UI.openStore[l]}`, 'rel="noopener"')}${a.android ? `<a class="orb" href="${asset(a.android)}" data-magnetic aria-label="${UI.getAndroid[l]}"><span class="orb-in"><b>${UI.android[l]}</b>${phone}</span></a>` : ''}${a.computer ? `<a class="orb" href="${href({ kind: 'computer', lang: l, app: a.id })}" data-nav data-magnetic aria-label="${UI.onComputer[l]}"><span class="orb-in"><b>${UI.computer[l]}</b>${laptop}</span></a>` : ''}
-      <p class="official"><b>${esc(a.name[l])}</b><span>${esc(a.subtitle[l])}</span><small>${a.devices[l]}</small></p>
+      ${orb(a.store, UI.appStore[l], `${a.name[l]}, ${UI.openStore[l]}`, 'rel="noopener"')}${a.android ? `<a class="orb" href="${asset(a.android)}" data-apk data-magnetic aria-label="${UI.getAndroid[l]}"><span class="orb-in"><b>${UI.android[l]}</b>${phone}</span></a>` : ''}${a.computer ? `<a class="orb" href="${href({ kind: 'computer', lang: l, app: a.id })}" data-nav data-magnetic aria-label="${UI.onComputer[l]}"><span class="orb-in"><b>${UI.computer[l]}</b>${laptop}</span></a>` : ''}
+      <p class="official"${a.android ? ' aria-live="polite"' : ''}><b>${esc(a.name[l])}</b><span>${esc(a.subtitle[l])}</span><small>${a.devices[l]}</small></p>
     </div>
   </div></div>
 </section>`

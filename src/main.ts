@@ -1,6 +1,7 @@
 import './styles.css'
 import { APPS } from './content/apps'
 import { LAST } from './content/palette'
+import { copyNumber } from './copies'
 import type { Stage } from './gl/stage'
 import { fromLocation, href, pathOf, type Route } from './route'
 import { Story } from './story'
@@ -128,6 +129,8 @@ document.addEventListener('click', (e) => {
     })
     return
   }
+  const apk = t.closest('[data-apk]')?.parentElement?.querySelector<HTMLElement>('.official')
+  if (apk) void copyNumber(apk, route.lang) // the link itself goes on and brings the file
   const nav = t.closest<HTMLAnchorElement>('a[data-nav]')
   if (nav) {
     e.preventDefault()

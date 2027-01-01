@@ -190,15 +190,17 @@ export const PRIVACY: Record<AppId | 'site', Record<Lang, Doc>> = {
 
   site: {
     en: {
-      intro: 'This website sets no cookies, runs no analytics and loads nothing from anyone else: the fonts, the pictures and the 3D all come from this same address.',
+      intro: 'This website sets no cookies, runs no analytics, and loads nothing from anyone else as you browse: the fonts, the pictures and the 3D all come from this same address.',
       sections: [
         { h: 'This website', p: ['Your browser remembers one thing here, the language you picked, and keeps it on your device. Like every website, the company that hosts these pages sees your IP address when you visit. If you write to us, we use your address only to answer you.'] },
+        { h: 'Barq for Android', p: ['GitHub keeps the Android app and counts how many copies it has given out. When you press the Android button, and only then, your browser asks GitHub for the file and for that count, so GitHub sees your IP address. We see the total and nothing about you.'] },
       ],
     },
     ar: {
-      intro: 'لا يضع هذا الموقع ملفات ارتباط، ولا يستخدم تحليلات، ولا يجلب شيئًا من جهة أخرى: الخطوط والصور والمشاهد ثلاثية الأبعاد كلها من العنوان نفسه.',
+      intro: 'لا يضع هذا الموقع ملفات ارتباط، ولا يستخدم تحليلات، ولا يجلب شيئًا من جهة أخرى وأنت تتصفّح: الخطوط والصور والمشاهد ثلاثية الأبعاد كلها من العنوان نفسه.',
       sections: [
         { h: 'هذا الموقع', p: ['يتذكر متصفحك هنا شيئًا واحدًا، هو اللغة التي اخترتها، ويبقيه على جهازك. وكأي موقع، ترى الشركة المستضيفة عنوان IP عند زيارتك. وإن راسلتنا، نستخدم عنوانك للرد عليك فقط.'] },
+        { h: 'برق للأندرويد', p: ['ملف تطبيق الأندرويد محفوظ لدى GitHub، وهو يعدّ النسخ التي أعطاها. عندما تضغط زر الأندرويد، وعندها فقط، يطلب متصفحك من GitHub الملف وهذا العدد، فيرى GitHub عنوان IP الخاص بك. نحن نرى المجموع فقط، ولا شيء عنك.'] },
       ],
     },
   },
